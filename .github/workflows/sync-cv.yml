@@ -1,0 +1,57 @@
+name: Synchronize CV PDFs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'i18n/**'
+      - 'cv-template.html'
+      - 'scripts/build-cv.mjs'
+      - '.github/workflows/sync-cv.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: sync-cv-main
+  cancel-in-progress: true
+jobs:
+  regenerate:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk poppler-utils
+      - name: Rebuild PDFs from the current published translations
+        run: npm run build:cv
+      - name: Verify all ten PDFs and expected credentials
+        shell: bash
+        run: |
+          set -euo pipefail
+          for lang in es en pt fr de it zh ja ko ru; do
+            pdf="cv/Manuel-Vilcazan-CV-${lang}.pdf"
+            test -s "$pdf"
+            pdfinfo "$pdf" >/dev/null
+            textfile="$(mktemp)"
+            pdftotext "$pdf" "$textfile"
+            grep -Fq "Cybersecurity Fundamentals Certificate" "$textfile"
+            grep -Fq "Hackathon IA PUCP 2026" "$textfile"
+            grep -Fq "ShadowBytes" "$textfile"
+            rm "$textfile"
+          done
+      - name: Publish regenerated PDFs
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cv/Manuel-Vilcazan-CV-*.pdf
+          if git diff --cached --quiet; then
+            echo "CVs already synchronized"
+            exit 0
+          fi
+          git commit -m "chore(cv): synchronize ten PDF resumes with portfolio"
+          git push origin HEAD:main

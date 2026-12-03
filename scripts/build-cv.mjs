@@ -218,10 +218,7 @@ function renderCvHtml(lang, data) {
 
 async function buildCvForLang(lang) {
   const langFile = path.join(i18nDir, `${lang}.json`);
-  if (!fs.existsSync(langFile)) {
-    console.error(`Language file not found: ${langFile}`);
-    return;
-  }
+  if (!fs.existsSync(langFile)) throw new Error(`Language file not found: ${langFile}`);
   const data = JSON.parse(fs.readFileSync(langFile, 'utf-8'));
   const renderedHtml = renderCvHtml(lang, data);
   const tempHtmlPath = path.join(cvDir, `temp-${lang}.html`);
@@ -249,6 +246,7 @@ async function buildCvForLang(lang) {
 
     const page = await browser.newPage();
     await page.goto(pathToFileURL(tempHtmlPath).href, { waitUntil: 'networkidle' });
+    await page.evaluate(() => document.fonts.ready);
     await page.pdf({
       path: outPdfPath,
       format: 'A4',
@@ -259,6 +257,7 @@ async function buildCvForLang(lang) {
     generated = true;
     console.log(`[Playwright] Generated: cv/Manuel-Vilcazan-CV-${lang}.pdf`);
   } catch (err) {
+    console.error(`Playwright PDF generation failed for ${lang}:`, err.message);
     // Playwright failed or not installed, fallback to native msedge binary
   }
 

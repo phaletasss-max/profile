@@ -31,3 +31,7 @@ El generador usa Playwright con Edge, Chrome o Chromium y la plantilla `cv-templ
 ## Actualizar participaciones y credenciales
 
 Editar `i18n/portfolio-updates.json` para los tipos de proyecto, eventos actuales/pasados, certificaciones profesionales y estado de ShadowBytes. Mantener los diez idiomas y usar `npm run build:translations` para regenerar JSON y bundle. Para resultados finales, actualizar fase y resultado solo cuando se confirmen; añadir evidencia pública o enlace oficial. No publicar reportes de examen con identificadores personales sin necesidad. Regenerar los CV con `npm run build:cv` cuando corresponda.
+
+### Sincronización automática de CV
+
+Cada cambio de contenido en `i18n/`, plantilla o generador de CV en `main` activa **Synchronize CV PDFs**. Genera los diez PDF desde los JSON publicados, comprueba su contenido y publica los archivos actualizados en `main`. No editar manualmente los PDF. La integración Git de Vercel debe desplegar el commit de sincronización; comprobar su estado tras cada actualización. El flujo también puede ejecutarse manualmente desde GitHub Actions.
