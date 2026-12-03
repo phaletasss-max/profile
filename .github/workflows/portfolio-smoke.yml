@@ -1,0 +1,20 @@
+name: Portfolio smoke tests
+on:
+  push:
+    branches: [main, feature/axon-redesign]
+  pull_request:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node --check assets/js/portfolio.js && node --check assets/js/particles.js
+      - run: node scripts/test-axon.mjs

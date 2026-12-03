@@ -108,3 +108,26 @@ footer { padding:24px 0 0; margin-top:24px; text-align:left; border-top:1px soli
   #particle-canvas { opacity:.55; }
 }
 @media(prefers-reduced-motion:reduce) { *, *::before,*::after { scroll-behavior:auto!important; animation:none!important; transition:none!important; } }
+
+/* Final responsive and graceful-degradation rules. */
+#particle-canvas:not([data-live]) { visibility:hidden; }
+body { background:#000 url("../img/particle-fallback.svg") center center / min(75vw, 86vh) auto no-repeat fixed; }
+.nav .wrap { background:linear-gradient(#000 65%,transparent); }
+.card-img-wrap:focus-visible { outline:2px solid var(--accent); }
+.project-panel, .profile-panel { overflow-wrap:anywhere; }
+#proyectos .sec-head { scroll-margin-top:0; }
+@media(min-width:901px) {
+  .axon-layout { height:calc(100dvh - 86px); }
+  .profile-panel { padding-top:clamp(16px,5vh,56px); }
+}
+@media(max-width:680px) {
+  body { background-size:95vw auto; }
+  .nav-right { flex-wrap:wrap; justify-content:flex-end; flex-shrink:1; }
+  .nav .wrap { background:#000; }
+}
+@media(max-width:360px) {
+  .nav .wrap { padding-inline:10px; }
+  .nav-right { gap:3px; }
+  .nav-cv-btn { padding-inline:5px; }
+  .project-counter { width:25px;height:25px; }
+}

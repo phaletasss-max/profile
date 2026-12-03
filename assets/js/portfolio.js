@@ -394,8 +394,10 @@
   var modalExtLink = document.getElementById('modal-external-link');
   var modalClose = document.getElementById('modal-close-btn');
 
+  var lastLightboxTrigger = null;
   function openLightbox(src, title, caption, extUrl) {
     if (!modal) return;
+    lastLightboxTrigger = document.activeElement;
     modalImg.src = src;
     modalImg.alt = title || '';
     modalTitle.textContent = title || 'Evidencia';
@@ -417,6 +419,7 @@
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
     modalImg.src = '';
+    if (lastLightboxTrigger && lastLightboxTrigger.isConnected) lastLightboxTrigger.focus();
   }
 
   if (modalClose) modalClose.addEventListener('click', closeLightbox);
@@ -432,6 +435,12 @@
   function attachLightboxTriggers() {
     var triggers = document.querySelectorAll('[data-full]');
     triggers.forEach(function (trig) {
+      if (trig.tagName !== 'BUTTON' && trig.tagName !== 'A') {
+        trig.tabIndex = 0;
+        trig.setAttribute('role', 'button');
+        trig.setAttribute('aria-label', trig.getAttribute('data-title') || 'Evidence');
+        trig.onkeydown = function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); trig.click(); } };
+      }
       trig.onclick = function (e) {
         e.preventDefault();
         var full = trig.getAttribute('data-full');
@@ -533,6 +542,10 @@
     });
   }
 
+  var brand = document.querySelector('.brand');
+  if (brand) brand.addEventListener('click', function() {
+    document.querySelectorAll('.project-panel, .profile-panel').forEach(function(panel) { panel.scrollTop = 0; });
+  });
   setLanguage(initialLang);
 
 })();

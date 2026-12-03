@@ -25,6 +25,7 @@ try{
   await page.locator('[data-filter="hw"]').click();
   assert.equal(await page.locator('#projects-grid .card:not([hidden])').count(),2);
   assert.equal(await page.locator('#project-counter').textContent(),'02');
+  assert.equal(await page.locator('#particle-canvas').getAttribute('data-live'),null);
   await page.selectOption('#lang-select','es');
   assert.equal(await page.locator('#projects-grid .card:not([hidden])').count(),2);
   await page.locator('[data-filter="all"]').click();
