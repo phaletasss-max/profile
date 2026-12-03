@@ -131,3 +131,13 @@ body { background:#000 url("../img/particle-fallback.svg") center center / min(7
   .nav-cv-btn { padding-inline:5px; }
   .project-counter { width:25px;height:25px; }
 }
+
+.project-type-filters { padding-bottom:7px; border-bottom:1px solid var(--border); }
+.subsection-heading { font-size:13px; font-weight:500; text-transform:uppercase; color:var(--accent); margin:24px 0 12px; }
+.event-phase { font-size:11px; text-transform:uppercase; color:var(--muted); margin:16px 0 4px; }
+.event-entry[data-phase="ongoing"] { border-top-color:var(--accent); }
+.event-status { color:var(--accent); font-size:10px; line-height:1.5; }
+.event-entry p,.credential-entry p { font-size:12px; color:var(--muted); margin:6px 0; }
+.event-entry .cert-top { flex-wrap:wrap; }
+.status.status-development { color:var(--accent); border-color:var(--accent); }
+.credential-entry .kind { font-size:11px; color:var(--muted); }

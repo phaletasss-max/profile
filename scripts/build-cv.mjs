@@ -125,7 +125,7 @@ function renderCvHtml(lang, data) {
           <div class="item" style="margin-bottom: 4px;">
             <div class="item-header" style="font-size: 8.5pt;">
               <span>${escapeHtml(p.title)}</span>
-              <span class="tag-badge">${escapeHtml(p.kind)}</span>
+              <span class="tag-badge">${escapeHtml(p.kind)}${p.id === "shadowbytes" ? " · " + escapeHtml(p.status) : ""}</span>
             </div>
             <p style="font-size: 7.8pt; color: #334155; margin: 1px 0 2px;">${escapeHtml(p.description)}</p>
             <div>
@@ -157,6 +157,15 @@ function renderCvHtml(lang, data) {
 
     </section>
 
+    ${data.ui.portfolio ? `
+    <section>
+      <h2>${escapeHtml(data.ui.portfolio.certifications_title)}</h2>
+      <ul class="ctf-list">${(data.competencies.professional_certifications || []).map(c => `<li><strong>${escapeHtml(c.name)}</strong> · ${escapeHtml(c.issuer)} · ${escapeHtml(c.date)}. ${escapeHtml(c.description)} <a href="${escapeHtml(c.url)}">${escapeHtml(data.ui.portfolio.verify)}</a></li>`).join('')}</ul>
+    </section>
+    <section>
+      <h2>${escapeHtml(data.ui.portfolio.events_title)}</h2>
+      <ul class="ctf-list">${(data.competencies.events || []).map(e => `<li><strong>${escapeHtml(e.name)}</strong> · ${escapeHtml(data.ui.portfolio[e.result || e.phase])} ${escapeHtml(e.date || '')}. ${escapeHtml(e.description)}</li>`).join('')}</ul>
+    </section>` : ''}
     <section class="htb-summary">
       <h2>Hack The Box · resolution</h2>
       <p>${escapeHtml(data.competencies.platforms.hackthebox.description)}</p>

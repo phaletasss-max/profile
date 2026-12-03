@@ -5,6 +5,7 @@
   var i18nBundle = window.__I18N_BUNDLE__ || { config: { default: 'es', languages: [] }, languages: {} };
   var activeData = null;
   var activeFilter = 'all';
+  var activeType = 'all';
 
   function esc(s) {
     if (!s) return '';
@@ -180,6 +181,15 @@
       }).join('');
     }
 
+    var portfolioUI = data.ui.portfolio;
+    var typeFilters = document.getElementById('project-type-filters');
+    if (typeFilters && portfolioUI) {
+      typeFilters.setAttribute('aria-label', portfolioUI.type_label);
+      typeFilters.innerHTML = Object.entries(portfolioUI.types).map(function(entry) {
+        return '<button type="button" class="chip" data-type="' + esc(entry[0]) + '" aria-pressed="' + String(entry[0] === activeType) + '">' + esc(entry[1]) + '</button>';
+      }).join('');
+    }
+
     // Projects Grid
     var projectsGrid = document.getElementById('projects-grid');
     if (projectsGrid && data.projects) {
@@ -207,13 +217,13 @@
               return '<span class="status">' + esc(l.label) + '</span>';
             }
             return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>';
-          }).join('') + (p.status ? '<span class="status">' + esc(p.status) + '</span>' : '') + '</div>';
+          }).join('') + (p.status ? '<span class="status' + (p.id === 'shadowbytes' ? ' status-development' : '') + '">' + esc(p.status) + '</span>' : '') + '</div>';
         } else if (p.status) {
           linksHtml = '<div class="links"><span class="status">' + esc(p.status) + '</span></div>';
         }
 
-        return '<article class="card' + isFeatured + '" data-cat="' + esc(p.category) + '">' +
-          '<span class="kind">' + esc(p.kind) + '</span>' +
+        return '<article class="card' + isFeatured + '" data-cat="' + esc(p.category) + '" data-type="' + esc(p.project_type || 'personal') + '">' +
+          '<span class="kind">' + esc(portfolioUI ? portfolioUI.types[p.project_type] : p.kind) + ' · ' + esc(p.kind) + '</span>' +
           '<h3>' + esc(p.title) + '</h3>' +
           imgHtml +
           '<p>' + esc(p.description) + '</p>' +
@@ -225,6 +235,26 @@
 
       attachProjectFilters();
       attachLightboxTriggers();
+    }
+
+    // Professional credentials and event history: separate from CTF results.
+    if (portfolioUI) {
+      var credentials = document.getElementById('professional-certifications');
+      if (credentials) credentials.innerHTML = '<h3 class="subsection-heading">[' + esc(portfolioUI.certifications_title) + ']</h3>' +
+        (data.competencies.professional_certifications || []).map(function(c) {
+          return '<article class="cert-card credential-entry"><span class="kind">' + esc(c.issuer) + '</span><h3 class="cert-title">' + esc(c.name) + '</h3><div class="cert-meta">' + esc(c.code) + ' · ' + esc(c.date) + '</div><p>' + esc(c.description) + '</p><p class="cert-meta">' + esc(portfolioUI.valid_through) + ' ' + esc(c.valid_until) + '</p><a class="cert-preview-btn mono" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(portfolioUI.verify) + ' ↗</a></article>';
+        }).join('');
+      var events = document.getElementById('portfolio-events');
+      if (events) events.innerHTML = '<h3 class="subsection-heading">[' + esc(portfolioUI.events_title) + ']</h3>' +
+        ['ongoing','past'].map(function(phase) {
+          var items = (data.competencies.events || []).filter(function(e) { return e.phase === phase; });
+          return '<h4 class="event-phase">' + esc(portfolioUI[phase]) + '</h4>' + items.map(function(e) {
+            return '<article class="cert-card event-entry" data-phase="' + esc(phase) + '"><div class="cert-top"><h3 class="cert-title">' + esc(e.name) + '</h3><span class="event-status">' + esc(portfolioUI[e.result || phase]) + '</span></div>' +
+            '<div class="cert-meta">' + esc([e.organizer,e.date].filter(Boolean).join(' · ')) + '</div><p>' + esc(e.description) + '</p>' +
+            (e.url ? '<a class="cert-preview-btn mono" href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(portfolioUI.event_website) + ' ↗</a>' : '') +
+            (e.project_url ? '<a class="cert-preview-btn mono" href="' + esc(e.project_url) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' : '') + '</article>';
+          }).join('');
+        }).join('');
     }
 
     // CTF Competitions Grid
@@ -282,7 +312,7 @@
       var itemsHtml = cc.items.map(function (it) {
         return '<div class="cisco-item"><span>' + esc(it.title) + '</span><span>' + esc(it.date) + '</span></div>';
       }).join('');
-      ciscoBox.innerHTML = '<h3 style="margin: 0 0 8px; font-size: 17px;">Cisco Networking Academy</h3>' +
+      ciscoBox.innerHTML = '<h3 class="subsection-heading">' + esc(portfolioUI ? portfolioUI.cisco_title : 'Cisco Networking Academy') + '</h3>' +
         '<div class="cisco-disclaimer">' + esc(cc.disclaimer) + '</div>' +
         '<div class="cisco-grid">' + itemsHtml + '</div>' +
         '<div class="cisco-badges-summary">' + esc(cc.badges_summary) + '</div>';
@@ -366,24 +396,22 @@
   // Project filtering
   function attachProjectFilters() {
     var chips = document.querySelectorAll('#project-filters .chip');
+    var types = document.querySelectorAll('#project-type-filters .chip');
     var cards = document.querySelectorAll('#projects-grid .card');
-    function applyFilter(f) {
-        activeFilter = f;
-        var chip = Array.from(chips).find(function (c) { return c.dataset.filter === f; });
-        chips.forEach(function (c) { c.setAttribute('aria-pressed', String(c === chip)); });
-        cards.forEach(function (card) {
-          var cats = (card.dataset.cat || '').split(' ');
-          if (f === 'all') {
-            card.hidden = false;
-          } else {
-            card.hidden = cats.indexOf(f) === -1;
-          }
-        });
-        var counter = document.getElementById('project-counter');
-        if (counter) counter.textContent = String(Array.from(cards).filter(function (c) { return !c.hidden; }).length).padStart(2, '0');
+    function apply() {
+      chips.forEach(function(c){c.setAttribute('aria-pressed', String(c.dataset.filter === activeFilter));});
+      types.forEach(function(c){c.setAttribute('aria-pressed', String(c.dataset.type === activeType));});
+      cards.forEach(function(card){
+        var matchesTech = activeFilter === 'all' || (card.dataset.cat || '').split(' ').indexOf(activeFilter) !== -1;
+        var matchesType = activeType === 'all' || card.dataset.type === activeType;
+        card.hidden = !(matchesTech && matchesType);
+      });
+      var counter = document.getElementById('project-counter');
+      if (counter) counter.textContent = String(Array.from(cards).filter(function(c){return !c.hidden;}).length).padStart(2,'0');
     }
-    chips.forEach(function (chip) { chip.onclick = function () { applyFilter(chip.dataset.filter); }; });
-    applyFilter(activeFilter);
+    chips.forEach(function(chip){chip.onclick=function(){activeFilter=chip.dataset.filter;apply();};});
+    types.forEach(function(chip){chip.onclick=function(){activeType=chip.dataset.type;apply();};});
+    apply();
   }
 
   // Lightbox Modal

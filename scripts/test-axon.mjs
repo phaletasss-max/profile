@@ -22,6 +22,12 @@ try{
     for(const id of ['nav-cv-link','hero-cv-link','contact-cv-link'])assert.equal(await page.locator('#'+id).getAttribute('href'),'cv/Manuel-Vilcazan-CV-'+lang+'.pdf');
     assert.equal((await page.request.get(base+'/cv/Manuel-Vilcazan-CV-'+lang+'.pdf')).status(),200);
   }
+  await page.locator('#project-type-filters [data-type="hackathon"]').click();
+  assert.equal(await page.locator('#projects-grid .card:not([hidden])').count(),4);
+  await page.locator('#project-type-filters [data-type="all"]').click();
+  assert.equal(await page.locator('#professional-certifications .credential-entry').count(),1);
+  assert.equal(await page.locator('#portfolio-events [data-phase="ongoing"]').count(),1);
+  assert.equal(await page.locator('#portfolio-events [data-phase="past"]').count(),3);
   await page.locator('[data-filter="hw"]').click();
   assert.equal(await page.locator('#projects-grid .card:not([hidden])').count(),2);
   assert.equal(await page.locator('#project-counter').textContent(),'02');

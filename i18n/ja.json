@@ -35,7 +35,7 @@
         "label": "CTFカテゴリ：Web、Pwn、リバース、暗号、フォレンジック、ブロックチェーン"
       },
       {
-        "value": "4",
+        "value": "3",
         "label": "件の本番運用中Webサイト"
       },
       {
@@ -122,6 +122,29 @@
       "contact_sub": "課題を発見・解決し、本番環境へと素早く届けるチームへの参画を希望しています。LinkedInまたはメールにてお気軽にご連絡ください。",
       "footer_copy": "© 2026 Manuel Vilcazan Mendoza",
       "ai_translation_notice": "AI支援による翻訳"
+    },
+    "portfolio": {
+      "type_label": "プロジェクト種別",
+      "types": {
+        "all": "すべて",
+        "business": "製品・企業",
+        "personal": "個人",
+        "hackathon": "ハッカソン",
+        "ctf": "CTF・課題",
+        "research": "研究・プロトタイプ"
+      },
+      "in_development": "開発中",
+      "events_title": "イベント・参加歴",
+      "ongoing": "参加中",
+      "past": "過去のイベント",
+      "not_qualified": "参加 · 予選通過なし",
+      "participation": "参加",
+      "certifications_title": "専門資格",
+      "verify": "資格を確認",
+      "event_website": "イベントサイト",
+      "certificate_pending": "証明書発行待ち",
+      "valid_through": "有効期限",
+      "cisco_title": "Cisco Networking Academy のコース・バッジ"
     }
   },
   "about_pillars": [
@@ -191,14 +214,14 @@
     {
       "id": "shadowbytes",
       "title": "ShadowBytes",
-      "kind": "Destacado · Comunidad",
+      "kind": "個人",
       "category": "sec web",
       "featured": true,
-      "description": "Plataforma de laboratorios guiados de ciberseguridad en español. La diseñé, la desarrollé y la desplegué yo, para que cualquiera pueda aprender haciendo.",
+      "description": "スペイン語のサイバーセキュリティ実習個人プラットフォーム。開発中でウェブ試用版あり。",
       "bullets": [
-        "Rutas formativas y laboratorios CTF guiados, con práctica responsable",
-        "Pensada para aprender desde Windows con WSL, sin tener que montar una VM",
-        "El progreso de cada estudiante queda guardado"
+        "学習コースとCTF実習を開発中。",
+        "WSLで責任ある実習。",
+        "進捗機能を開発中。"
       ],
       "tags": [
         "TypeScript",
@@ -212,7 +235,8 @@
           "url": "https://shadowbyt3s.vercel.app/"
         }
       ],
-      "status": "en vivo"
+      "status": "開発中",
+      "project_type": "personal"
     },
     {
       "id": "htb-resolution",
@@ -231,7 +255,8 @@
           "label": "repo ↗",
           "url": "https://github.com/phaletasss-max/resolution"
         }
-      ]
+      ],
+      "project_type": "ctf"
     },
     {
       "id": "its-4-s3cr3-t",
@@ -255,7 +280,8 @@
           "label": "repo ↗",
           "url": "https://github.com/phaletasss-max/its_4_s3cr3_t"
         }
-      ]
+      ],
+      "project_type": "personal"
     },
     {
       "id": "hack-the-andes",
@@ -273,7 +299,8 @@
           "label": "49.20% de réplica exacta sobre 1,000 envíos ocultos",
           "status_only": true
         }
-      ]
+      ],
+      "project_type": "ctf"
     },
     {
       "id": "firecal-global",
@@ -301,7 +328,8 @@
       ],
       "image": "photos/sensor_calor.webp",
       "image_full": "photos/sensor_calor.png",
-      "image_alt": "Captura de la interfaz de FireCal Global mostrando el mapa de calor mundial y el calendario de quema"
+      "image_alt": "Captura de la interfaz de FireCal Global mostrando el mapa de calor mundial y el calendario de quema",
+      "project_type": "hackathon"
     },
     {
       "id": "base-sandbox",
@@ -328,7 +356,8 @@
       ],
       "image": "photos/juego_simulador.webp",
       "image_full": "photos/juego_simulador.png",
-      "image_alt": "Captura de Base Sandbox con controles de soporte vital, blindaje y estado de misión lunar"
+      "image_alt": "Captura de Base Sandbox con controles de soporte vital, blindaje y estado de misión lunar",
+      "project_type": "hackathon"
     },
     {
       "id": "simulador-viajes",
@@ -355,7 +384,8 @@
       ],
       "image": "photos/simulador_viajes.webp",
       "image_full": "photos/simulador_viajes.png",
-      "image_alt": "Captura del simulador orbital mostrando la Tierra, la Luna y la cartera de contratos de misión"
+      "image_alt": "Captura del simulador orbital mostrando la Tierra, la Luna y la cartera de contratos de misión",
+      "project_type": "hackathon"
     },
     {
       "id": "esp32-biometrico",
@@ -368,7 +398,8 @@
         "AS608",
         "C++",
         "Impresión 3D"
-      ]
+      ],
+      "project_type": "research"
     },
     {
       "id": "intercomunicadores",
@@ -386,7 +417,8 @@
           "label": "en uso",
           "status_only": true
         }
-      ]
+      ],
+      "project_type": "business"
     },
     {
       "id": "etiquetado-industrial",
@@ -403,7 +435,8 @@
         "Industrial",
         "QR / Barcode",
         "Trazabilidad"
-      ]
+      ],
+      "project_type": "business"
     },
     {
       "id": "crispitex",
@@ -417,7 +450,8 @@
           "url": "https://crispitex.pe/"
         }
       ],
-      "status": "en vivo"
+      "status": "en vivo",
+      "project_type": "business"
     },
     {
       "id": "alsimtex",
@@ -434,7 +468,8 @@
           "url": "https://www.alsimtex.com/"
         }
       ],
-      "status": "en vivo"
+      "status": "en vivo",
+      "project_type": "business"
     },
     {
       "id": "camitex",
@@ -448,7 +483,8 @@
           "url": "https://camitex-aqp.vercel.app/"
         }
       ],
-      "status": "en vivo"
+      "status": "en vivo",
+      "project_type": "business"
     },
     {
       "id": "tafa",
@@ -467,7 +503,8 @@
           "label": "repo ↗",
           "url": "https://github.com/phaletasss-max/tafa-arequipa"
         }
-      ]
+      ],
+      "project_type": "hackathon"
     }
   ],
   "competencies": {
@@ -673,7 +710,56 @@
           "tech": "Colisión en abi.encodePacked para secuestrar el peso de voto"
         }
       ]
-    }
+    },
+    "events": [
+      {
+        "id": "pucp-ai-2026",
+        "name": "Hackathon IA PUCP 2026",
+        "organizer": "DSC PUCP · IA-PUCP",
+        "date": "2026-11-23 — 2026-12-12",
+        "phase": "ongoing",
+        "description": "研究データを使ったKaggleのAI・機械学習課題。最終結果待ち。",
+        "url": "https://luma.com/rdg0awcq"
+      },
+      {
+        "id": "quipu-2026",
+        "name": "Hackatón Global del Quipu 2026",
+        "date": "2026-11-27 — 2026-11-29",
+        "phase": "past",
+        "result": "not_qualified",
+        "description": "キープの計算研究課題に参加、予選通過なし。",
+        "url": "https://hackatonquipu.com/"
+      },
+      {
+        "id": "tafa-hackathon",
+        "name": "TAFA · Turismo Arequipa",
+        "phase": "past",
+        "result": "participation",
+        "description": "ハッカソン向け観光プロジェクト。",
+        "project_url": "https://github.com/phaletasss-max/tafa-arequipa"
+      },
+      {
+        "id": "nasa-space-apps-2026",
+        "name": "NASA Space Apps 2026",
+        "phase": "past",
+        "result": "participation",
+        "description": "NASA Space Apps 2026 向けプロトタイプ。",
+        "url": "https://www.spaceappschallenge.org/"
+      }
+    ],
+    "professional_certifications": [
+      {
+        "id": "tcl-csf-cfc",
+        "name": "Cybersecurity Fundamentals Certificate",
+        "issuer": "The Cyber Ledger Academy",
+        "code": "TCL-CSF-CFC",
+        "date": "2026-11-21",
+        "valid_until": "2028-11-21",
+        "description": "Foundation レベル · 初回合格 · 91%（910/1000）。",
+        "score": "91% · 910/1000",
+        "url": "https://thecyberledger.org/verify/TCL-CERT-F3-387CDA319D"
+      }
+    ]
   },
   "stack": [
     {

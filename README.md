@@ -27,3 +27,7 @@ npm run build:cv
 ```
 
 El generador usa Playwright con Edge, Chrome o Chromium y la plantilla `cv-template.html`. Exporta los diez PDF a `cv/Manuel-Vilcazan-CV-<idioma>.pdf`, que es la ruta pública de descarga de este sitio. Las notas de evidencias se mantienen en `EVIDENCE.md`.
+
+## Actualizar participaciones y credenciales
+
+Editar `i18n/portfolio-updates.json` para los tipos de proyecto, eventos actuales/pasados, certificaciones profesionales y estado de ShadowBytes. Mantener los diez idiomas y usar `npm run build:translations` para regenerar JSON y bundle. Para resultados finales, actualizar fase y resultado solo cuando se confirmen; añadir evidencia pública o enlace oficial. No publicar reportes de examen con identificadores personales sin necesidad. Regenerar los CV con `npm run build:cv` cuando corresponda.

@@ -398,6 +398,22 @@ translations = {
 with open(os.path.join(base_dir, "content-updates.json"), encoding="utf-8") as f:
     content_updates = json.load(f)
 
+with open(os.path.join(base_dir, "portfolio-updates.json"), encoding="utf-8") as f:
+    portfolio_updates = json.load(f)
+
+def apply_portfolio_updates(data, code):
+    update = portfolio_updates["languages"][code]
+    data["ui"]["portfolio"] = update["ui"]
+    for project in data["projects"]:
+        project["project_type"] = portfolio_updates["types"].get(project["id"], "personal")
+        if project["id"] == "shadowbytes":
+            project.update(update["shadow"])
+            project["kind"] = update["ui"]["types"]["personal"]
+    data["identity"]["stats"][2]["value"] = "3"
+    data["competencies"]["events"] = update["events"]
+    data["competencies"]["professional_certifications"] = update["certifications"]
+    return data
+
 def apply_content_updates(data, code):
     u = content_updates[code]
     data["identity"].update(availability=u["availability"], phone="+51 938 764 838", whatsapp="+51 921 378 349", phone_label=u["phone_label"])
@@ -414,7 +430,7 @@ def apply_content_updates(data, code):
     event = {"name": "BlackAlpaca CTF (BLKALP) 2026", "official_event": "BlackAlpaca CTF (BLKALP) 2026", "badge": result, "score": "4,685", "date": "Nov. 2026", "description": u["achievement"], "certificate_status": u["certificate_status"]}
     events = data["competencies"]["ctf_competitions"]
     data["competencies"]["ctf_competitions"] = [event] + [c for c in events if c["name"] != event["name"]]
-    return data
+    return apply_portfolio_updates(data, code)
 
 apply_content_updates(es_data, "es")
 with open(os.path.join(base_dir, "es.json"), "w", encoding="utf-8") as f:

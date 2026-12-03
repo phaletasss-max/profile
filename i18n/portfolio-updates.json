@@ -1,0 +1,850 @@
+{
+  "types": {
+    "shadowbytes": "personal",
+    "htb-resolution": "ctf",
+    "its-4-s3cr3-t": "personal",
+    "hack-the-andes": "ctf",
+    "firecal-global": "hackathon",
+    "base-sandbox": "hackathon",
+    "simulador-viajes": "hackathon",
+    "esp32-biometrico": "research",
+    "intercomunicadores": "business",
+    "etiquetado-industrial": "business",
+    "crispitex": "business",
+    "alsimtex": "business",
+    "camitex": "business",
+    "tafa": "hackathon"
+  },
+  "languages": {
+    "es": {
+      "ui": {
+        "type_label": "Tipo de proyecto",
+        "types": {
+          "all": "Todos",
+          "business": "Productos y empresas",
+          "personal": "Personales",
+          "hackathon": "Hackathons",
+          "ctf": "CTF y retos",
+          "research": "Investigación y prototipos"
+        },
+        "in_development": "En desarrollo",
+        "events_title": "Eventos y participaciones",
+        "ongoing": "En curso",
+        "past": "Eventos pasados",
+        "not_qualified": "Participación · sin clasificación",
+        "participation": "Participación",
+        "certifications_title": "Certificaciones profesionales",
+        "verify": "Verificar credencial",
+        "event_website": "Sitio del evento",
+        "certificate_pending": "Certificado pendiente de emisión",
+        "valid_through": "Vigencia hasta",
+        "cisco_title": "Cursos e insignias de Cisco Networking Academy"
+      },
+      "shadow": {
+        "description": "Plataforma personal de laboratorios guiados de ciberseguridad en español, actualmente en desarrollo; dispone de una versión web de prueba.",
+        "bullets": [
+          "Rutas y laboratorios CTF en desarrollo.",
+          "Práctica responsable desde WSL.",
+          "Funcionalidades de progreso en desarrollo."
+        ],
+        "status": "En desarrollo"
+      },
+      "events": [
+        {
+          "id": "pucp-ai-2026",
+          "name": "Hackathon IA PUCP 2026",
+          "organizer": "DSC PUCP · IA-PUCP",
+          "date": "2026-11-23 — 2026-12-12",
+          "phase": "ongoing",
+          "description": "Reto de IA y aprendizaje automático con datos de investigación, en Kaggle. Resultado final pendiente.",
+          "url": "https://luma.com/rdg0awcq"
+        },
+        {
+          "id": "quipu-2026",
+          "name": "Hackatón Global del Quipu 2026",
+          "date": "2026-11-27 — 2026-11-29",
+          "phase": "past",
+          "result": "not_qualified",
+          "description": "Participación en el reto de investigación computacional de quipus; no clasifiqué.",
+          "url": "https://hackatonquipu.com/"
+        },
+        {
+          "id": "tafa-hackathon",
+          "name": "TAFA · Turismo Arequipa",
+          "phase": "past",
+          "result": "participation",
+          "description": "Proyecto de turismo desarrollado para una hackathon.",
+          "project_url": "https://github.com/phaletasss-max/tafa-arequipa"
+        },
+        {
+          "id": "nasa-space-apps-2026",
+          "name": "NASA Space Apps 2026",
+          "phase": "past",
+          "result": "participation",
+          "description": "Prototipos desarrollados para NASA Space Apps 2026.",
+          "url": "https://www.spaceappschallenge.org/"
+        }
+      ],
+      "certifications": [
+        {
+          "id": "tcl-csf-cfc",
+          "name": "Cybersecurity Fundamentals Certificate",
+          "issuer": "The Cyber Ledger Academy",
+          "code": "TCL-CSF-CFC",
+          "date": "2026-11-21",
+          "valid_until": "2028-11-21",
+          "description": "Nivel Foundation · examen aprobado en el primer intento · 91% (910/1000).",
+          "score": "91% · 910/1000",
+          "url": "https://thecyberledger.org/verify/TCL-CERT-F3-387CDA319D"
+        }
+      ]
+    },
+    "en": {
+      "ui": {
+        "type_label": "Project type",
+        "types": {
+          "all": "All",
+          "business": "Products & business",
+          "personal": "Personal",
+          "hackathon": "Hackathons",
+          "ctf": "CTFs & challenges",
+          "research": "Research & prototypes"
+        },
+        "in_development": "In development",
+        "events_title": "Events & participation",
+        "ongoing": "Ongoing",
+        "past": "Past events",
+        "not_qualified": "Participated · did not qualify",
+        "participation": "Participation",
+        "certifications_title": "Professional certifications",
+        "verify": "Verify credential",
+        "event_website": "Event website",
+        "certificate_pending": "Certificate pending issuance",
+        "valid_through": "Valid through",
+        "cisco_title": "Cisco Networking Academy courses & badges"
+      },
+      "shadow": {
+        "description": "Personal platform for guided cybersecurity labs in Spanish, currently in development; a web preview is available.",
+        "bullets": [
+          "Learning paths and CTF labs in development.",
+          "Responsible practice using WSL.",
+          "Progress features in development."
+        ],
+        "status": "In development"
+      },
+      "events": [
+        {
+          "id": "pucp-ai-2026",
+          "name": "Hackathon IA PUCP 2026",
+          "organizer": "DSC PUCP · IA-PUCP",
+          "date": "2026-11-23 — 2026-12-12",
+          "phase": "ongoing",
+          "description": "AI and machine learning challenge using research data on Kaggle. Final result pending.",
+          "url": "https://luma.com/rdg0awcq"
+        },
+        {
+          "id": "quipu-2026",
+          "name": "Hackatón Global del Quipu 2026",
+          "date": "2026-11-27 — 2026-11-29",
+          "phase": "past",
+          "result": "not_qualified",
+          "description": "Participated in the computational quipu research challenge; did not qualify.",
+          "url": "https://hackatonquipu.com/"
+        },
+        {
+          "id": "tafa-hackathon",
+          "name": "TAFA · Turismo Arequipa",
+          "phase": "past",
+          "result": "participation",
+          "description": "Tourism project developed for a hackathon.",
+          "project_url": "https://github.com/phaletasss-max/tafa-arequipa"
+        },
+        {
+          "id": "nasa-space-apps-2026",
+          "name": "NASA Space Apps 2026",
+          "phase": "past",
+          "result": "participation",
+          "description": "Prototypes developed for NASA Space Apps 2026.",
+          "url": "https://www.spaceappschallenge.org/"
+        }
+      ],
+      "certifications": [
+        {
+          "id": "tcl-csf-cfc",
+          "name": "Cybersecurity Fundamentals Certificate",
+          "issuer": "The Cyber Ledger Academy",
+          "code": "TCL-CSF-CFC",
+          "date": "2026-11-21",
+          "valid_until": "2028-11-21",
+          "description": "Foundation level · passed on the first attempt · 91% (910/1000).",
+          "score": "91% · 910/1000",
+          "url": "https://thecyberledger.org/verify/TCL-CERT-F3-387CDA319D"
+        }
+      ]
+    },
+    "pt": {
+      "ui": {
+        "type_label": "Tipo de projeto",
+        "types": {
+          "all": "Todos",
+          "business": "Produtos e empresas",
+          "personal": "Pessoais",
+          "hackathon": "Hackathons",
+          "ctf": "CTFs e desafios",
+          "research": "Pesquisa e protótipos"
+        },
+        "in_development": "Em desenvolvimento",
+        "events_title": "Eventos e participações",
+        "ongoing": "Em andamento",
+        "past": "Eventos anteriores",
+        "not_qualified": "Participação · sem classificação",
+        "participation": "Participação",
+        "certifications_title": "Certificações profissionais",
+        "verify": "Verificar credencial",
+        "event_website": "Site do evento",
+        "certificate_pending": "Certificado pendente",
+        "valid_through": "Válido até",
+        "cisco_title": "Cursos e distintivos Cisco Networking Academy"
+      },
+      "shadow": {
+        "description": "Plataforma pessoal de laboratórios guiados de cibersegurança em espanhol, em desenvolvimento, com versão web de teste.",
+        "bullets": [
+          "Trilhas e laboratórios CTF em desenvolvimento.",
+          "Prática responsável com WSL.",
+          "Recursos de progresso em desenvolvimento."
+        ],
+        "status": "Em desenvolvimento"
+      },
+      "events": [
+        {
+          "id": "pucp-ai-2026",
+          "name": "Hackathon IA PUCP 2026",
+          "organizer": "DSC PUCP · IA-PUCP",
+          "date": "2026-11-23 — 2026-12-12",
+          "phase": "ongoing",
+          "description": "Desafio de IA e aprendizado de máquina com dados de pesquisa no Kaggle. Resultado final pendente.",
+          "url": "https://luma.com/rdg0awcq"
+        },
+        {
+          "id": "quipu-2026",
+          "name": "Hackatón Global del Quipu 2026",
+          "date": "2026-11-27 — 2026-11-29",
+          "phase": "past",
+          "result": "not_qualified",
+          "description": "Participação no desafio de pesquisa computacional de quipus; sem classificação.",
+          "url": "https://hackatonquipu.com/"
+        },
+        {
+          "id": "tafa-hackathon",
+          "name": "TAFA · Turismo Arequipa",
+          "phase": "past",
+          "result": "participation",
+          "description": "Projeto de turismo desenvolvido para uma hackathon.",
+          "project_url": "https://github.com/phaletasss-max/tafa-arequipa"
+        },
+        {
+          "id": "nasa-space-apps-2026",
+          "name": "NASA Space Apps 2026",
+          "phase": "past",
+          "result": "participation",
+          "description": "Protótipos desenvolvidos para NASA Space Apps 2026.",
+          "url": "https://www.spaceappschallenge.org/"
+        }
+      ],
+      "certifications": [
+        {
+          "id": "tcl-csf-cfc",
+          "name": "Cybersecurity Fundamentals Certificate",
+          "issuer": "The Cyber Ledger Academy",
+          "code": "TCL-CSF-CFC",
+          "date": "2026-11-21",
+          "valid_until": "2028-11-21",
+          "description": "Nível Foundation · aprovação na primeira tentativa · 91% (910/1000).",
+          "score": "91% · 910/1000",
+          "url": "https://thecyberledger.org/verify/TCL-CERT-F3-387CDA319D"
+        }
+      ]
+    },
+    "fr": {
+      "ui": {
+        "type_label": "Type de projet",
+        "types": {
+          "all": "Tous",
+          "business": "Produits et entreprises",
+          "personal": "Personnels",
+          "hackathon": "Hackathons",
+          "ctf": "CTF et défis",
+          "research": "Recherche et prototypes"
+        },
+        "in_development": "En développement",
+        "events_title": "Événements et participations",
+        "ongoing": "En cours",
+        "past": "Événements passés",
+        "not_qualified": "Participation · non qualifié",
+        "participation": "Participation",
+        "certifications_title": "Certifications professionnelles",
+        "verify": "Vérifier le certificat",
+        "event_website": "Site de l’événement",
+        "certificate_pending": "Certificat en attente",
+        "valid_through": "Valide jusqu’au",
+        "cisco_title": "Cours et badges Cisco Networking Academy"
+      },
+      "shadow": {
+        "description": "Plateforme personnelle de laboratoires guidés de cybersécurité en espagnol, en développement, avec une version web de test.",
+        "bullets": [
+          "Parcours et laboratoires CTF en développement.",
+          "Pratique responsable avec WSL.",
+          "Fonctions de suivi en développement."
+        ],
+        "status": "En développement"
+      },
+      "events": [
+        {
+          "id": "pucp-ai-2026",
+          "name": "Hackathon IA PUCP 2026",
+          "organizer": "DSC PUCP · IA-PUCP",
+          "date": "2026-11-23 — 2026-12-12",
+          "phase": "ongoing",
+          "description": "Défi IA et apprentissage automatique sur Kaggle avec des données de recherche. Résultat final en attente.",
+          "url": "https://luma.com/rdg0awcq"
+        },
+        {
+          "id": "quipu-2026",
+          "name": "Hackatón Global del Quipu 2026",
+          "date": "2026-11-27 — 2026-11-29",
+          "phase": "past",
+          "result": "not_qualified",
+          "description": "Participation au défi de recherche informatique sur les quipus ; non qualifié.",
+          "url": "https://hackatonquipu.com/"
+        },
+        {
+          "id": "tafa-hackathon",
+          "name": "TAFA · Turismo Arequipa",
+          "phase": "past",
+          "result": "participation",
+          "description": "Projet touristique développé pour un hackathon.",
+          "project_url": "https://github.com/phaletasss-max/tafa-arequipa"
+        },
+        {
+          "id": "nasa-space-apps-2026",
+          "name": "NASA Space Apps 2026",
+          "phase": "past",
+          "result": "participation",
+          "description": "Prototypes développés pour NASA Space Apps 2026.",
+          "url": "https://www.spaceappschallenge.org/"
+        }
+      ],
+      "certifications": [
+        {
+          "id": "tcl-csf-cfc",
+          "name": "Cybersecurity Fundamentals Certificate",
+          "issuer": "The Cyber Ledger Academy",
+          "code": "TCL-CSF-CFC",
+          "date": "2026-11-21",
+          "valid_until": "2028-11-21",
+          "description": "Niveau Foundation · réussite au premier essai · 91 % (910/1000).",
+          "score": "91% · 910/1000",
+          "url": "https://thecyberledger.org/verify/TCL-CERT-F3-387CDA319D"
+        }
+      ]
+    },
+    "de": {
+      "ui": {
+        "type_label": "Projekttyp",
+        "types": {
+          "all": "Alle",
+          "business": "Produkte und Unternehmen",
+          "personal": "Persönlich",
+          "hackathon": "Hackathons",
+          "ctf": "CTFs und Challenges",
+          "research": "Forschung und Prototypen"
+        },
+        "in_development": "In Entwicklung",
+        "events_title": "Veranstaltungen und Teilnahme",
+        "ongoing": "Laufend",
+        "past": "Vergangene Veranstaltungen",
+        "not_qualified": "Teilnahme · nicht qualifiziert",
+        "participation": "Teilnahme",
+        "certifications_title": "Berufliche Zertifikate",
+        "verify": "Zertifikat prüfen",
+        "event_website": "Veranstaltungswebsite",
+        "certificate_pending": "Zertifikat ausstehend",
+        "valid_through": "Gültig bis",
+        "cisco_title": "Cisco Networking Academy Kurse und Abzeichen"
+      },
+      "shadow": {
+        "description": "Persönliche Plattform für geführte Cybersicherheitslabore auf Spanisch, in Entwicklung, mit Web-Testversion.",
+        "bullets": [
+          "Lernpfade und CTF-Labore in Entwicklung.",
+          "Verantwortungsvolle Praxis mit WSL.",
+          "Fortschrittsfunktionen in Entwicklung."
+        ],
+        "status": "In Entwicklung"
+      },
+      "events": [
+        {
+          "id": "pucp-ai-2026",
+          "name": "Hackathon IA PUCP 2026",
+          "organizer": "DSC PUCP · IA-PUCP",
+          "date": "2026-11-23 — 2026-12-12",
+          "phase": "ongoing",
+          "description": "KI- und ML-Wettbewerb mit Forschungsdaten auf Kaggle. Endergebnis ausstehend.",
+          "url": "https://luma.com/rdg0awcq"
+        },
+        {
+          "id": "quipu-2026",
+          "name": "Hackatón Global del Quipu 2026",
+          "date": "2026-11-27 — 2026-11-29",
+          "phase": "past",
+          "result": "not_qualified",
+          "description": "Teilnahme an der rechnergestützten Quipu-Forschung; nicht qualifiziert.",
+          "url": "https://hackatonquipu.com/"
+        },
+        {
+          "id": "tafa-hackathon",
+          "name": "TAFA · Turismo Arequipa",
+          "phase": "past",
+          "result": "participation",
+          "description": "Tourismusprojekt für einen Hackathon.",
+          "project_url": "https://github.com/phaletasss-max/tafa-arequipa"
+        },
+        {
+          "id": "nasa-space-apps-2026",
+          "name": "NASA Space Apps 2026",
+          "phase": "past",
+          "result": "participation",
+          "description": "Prototypen für NASA Space Apps 2026.",
+          "url": "https://www.spaceappschallenge.org/"
+        }
+      ],
+      "certifications": [
+        {
+          "id": "tcl-csf-cfc",
+          "name": "Cybersecurity Fundamentals Certificate",
+          "issuer": "The Cyber Ledger Academy",
+          "code": "TCL-CSF-CFC",
+          "date": "2026-11-21",
+          "valid_until": "2028-11-21",
+          "description": "Foundation-Niveau · im ersten Versuch bestanden · 91 % (910/1000).",
+          "score": "91% · 910/1000",
+          "url": "https://thecyberledger.org/verify/TCL-CERT-F3-387CDA319D"
+        }
+      ]
+    },
+    "it": {
+      "ui": {
+        "type_label": "Tipo di progetto",
+        "types": {
+          "all": "Tutti",
+          "business": "Prodotti e aziende",
+          "personal": "Personali",
+          "hackathon": "Hackathon",
+          "ctf": "CTF e sfide",
+          "research": "Ricerca e prototipi"
+        },
+        "in_development": "In sviluppo",
+        "events_title": "Eventi e partecipazioni",
+        "ongoing": "In corso",
+        "past": "Eventi passati",
+        "not_qualified": "Partecipazione · non qualificato",
+        "participation": "Partecipazione",
+        "certifications_title": "Certificazioni professionali",
+        "verify": "Verifica credenziale",
+        "event_website": "Sito dell’evento",
+        "certificate_pending": "Certificato in attesa",
+        "valid_through": "Valido fino al",
+        "cisco_title": "Corsi e badge Cisco Networking Academy"
+      },
+      "shadow": {
+        "description": "Piattaforma personale di laboratori guidati di cybersecurity in spagnolo, in sviluppo, con versione web di prova.",
+        "bullets": [
+          "Percorsi e laboratori CTF in sviluppo.",
+          "Pratica responsabile con WSL.",
+          "Funzioni di progresso in sviluppo."
+        ],
+        "status": "In sviluppo"
+      },
+      "events": [
+        {
+          "id": "pucp-ai-2026",
+          "name": "Hackathon IA PUCP 2026",
+          "organizer": "DSC PUCP · IA-PUCP",
+          "date": "2026-11-23 — 2026-12-12",
+          "phase": "ongoing",
+          "description": "Sfida di IA e machine learning con dati di ricerca su Kaggle. Risultato finale in attesa.",
+          "url": "https://luma.com/rdg0awcq"
+        },
+        {
+          "id": "quipu-2026",
+          "name": "Hackatón Global del Quipu 2026",
+          "date": "2026-11-27 — 2026-11-29",
+          "phase": "past",
+          "result": "not_qualified",
+          "description": "Partecipazione alla ricerca computazionale sui quipu; non qualificato.",
+          "url": "https://hackatonquipu.com/"
+        },
+        {
+          "id": "tafa-hackathon",
+          "name": "TAFA · Turismo Arequipa",
+          "phase": "past",
+          "result": "participation",
+          "description": "Progetto turistico sviluppato per un hackathon.",
+          "project_url": "https://github.com/phaletasss-max/tafa-arequipa"
+        },
+        {
+          "id": "nasa-space-apps-2026",
+          "name": "NASA Space Apps 2026",
+          "phase": "past",
+          "result": "participation",
+          "description": "Prototipi sviluppati per NASA Space Apps 2026.",
+          "url": "https://www.spaceappschallenge.org/"
+        }
+      ],
+      "certifications": [
+        {
+          "id": "tcl-csf-cfc",
+          "name": "Cybersecurity Fundamentals Certificate",
+          "issuer": "The Cyber Ledger Academy",
+          "code": "TCL-CSF-CFC",
+          "date": "2026-11-21",
+          "valid_until": "2028-11-21",
+          "description": "Livello Foundation · superato al primo tentativo · 91% (910/1000).",
+          "score": "91% · 910/1000",
+          "url": "https://thecyberledger.org/verify/TCL-CERT-F3-387CDA319D"
+        }
+      ]
+    },
+    "zh": {
+      "ui": {
+        "type_label": "项目类型",
+        "types": {
+          "all": "全部",
+          "business": "产品与企业",
+          "personal": "个人项目",
+          "hackathon": "黑客松",
+          "ctf": "CTF 与挑战",
+          "research": "研究与原型"
+        },
+        "in_development": "开发中",
+        "events_title": "活动与参赛",
+        "ongoing": "进行中",
+        "past": "往期活动",
+        "not_qualified": "参赛 · 未晋级",
+        "participation": "参赛",
+        "certifications_title": "专业认证",
+        "verify": "验证证书",
+        "event_website": "活动网站",
+        "certificate_pending": "证书待颁发",
+        "valid_through": "有效期至",
+        "cisco_title": "Cisco Networking Academy 课程与徽章"
+      },
+      "shadow": {
+        "description": "个人西班牙语网络安全实验平台，正在开发，提供网页测试版。",
+        "bullets": [
+          "学习路径与 CTF 实验开发中。",
+          "使用 WSL 进行负责任的实践。",
+          "进度功能开发中。"
+        ],
+        "status": "开发中"
+      },
+      "events": [
+        {
+          "id": "pucp-ai-2026",
+          "name": "Hackathon IA PUCP 2026",
+          "organizer": "DSC PUCP · IA-PUCP",
+          "date": "2026-11-23 — 2026-12-12",
+          "phase": "ongoing",
+          "description": "Kaggle 上使用研究数据的人工智能与机器学习挑战，最终结果待定。",
+          "url": "https://luma.com/rdg0awcq"
+        },
+        {
+          "id": "quipu-2026",
+          "name": "Hackatón Global del Quipu 2026",
+          "date": "2026-11-27 — 2026-11-29",
+          "phase": "past",
+          "result": "not_qualified",
+          "description": "参与结绳文字计算研究挑战，未晋级。",
+          "url": "https://hackatonquipu.com/"
+        },
+        {
+          "id": "tafa-hackathon",
+          "name": "TAFA · Turismo Arequipa",
+          "phase": "past",
+          "result": "participation",
+          "description": "为黑客松开发的旅游项目。",
+          "project_url": "https://github.com/phaletasss-max/tafa-arequipa"
+        },
+        {
+          "id": "nasa-space-apps-2026",
+          "name": "NASA Space Apps 2026",
+          "phase": "past",
+          "result": "participation",
+          "description": "为 NASA Space Apps 2026 开发的原型。",
+          "url": "https://www.spaceappschallenge.org/"
+        }
+      ],
+      "certifications": [
+        {
+          "id": "tcl-csf-cfc",
+          "name": "Cybersecurity Fundamentals Certificate",
+          "issuer": "The Cyber Ledger Academy",
+          "code": "TCL-CSF-CFC",
+          "date": "2026-11-21",
+          "valid_until": "2028-11-21",
+          "description": "Foundation 级别 · 首次通过 · 91%（910/1000）。",
+          "score": "91% · 910/1000",
+          "url": "https://thecyberledger.org/verify/TCL-CERT-F3-387CDA319D"
+        }
+      ]
+    },
+    "ja": {
+      "ui": {
+        "type_label": "プロジェクト種別",
+        "types": {
+          "all": "すべて",
+          "business": "製品・企業",
+          "personal": "個人",
+          "hackathon": "ハッカソン",
+          "ctf": "CTF・課題",
+          "research": "研究・プロトタイプ"
+        },
+        "in_development": "開発中",
+        "events_title": "イベント・参加歴",
+        "ongoing": "参加中",
+        "past": "過去のイベント",
+        "not_qualified": "参加 · 予選通過なし",
+        "participation": "参加",
+        "certifications_title": "専門資格",
+        "verify": "資格を確認",
+        "event_website": "イベントサイト",
+        "certificate_pending": "証明書発行待ち",
+        "valid_through": "有効期限",
+        "cisco_title": "Cisco Networking Academy のコース・バッジ"
+      },
+      "shadow": {
+        "description": "スペイン語のサイバーセキュリティ実習個人プラットフォーム。開発中でウェブ試用版あり。",
+        "bullets": [
+          "学習コースとCTF実習を開発中。",
+          "WSLで責任ある実習。",
+          "進捗機能を開発中。"
+        ],
+        "status": "開発中"
+      },
+      "events": [
+        {
+          "id": "pucp-ai-2026",
+          "name": "Hackathon IA PUCP 2026",
+          "organizer": "DSC PUCP · IA-PUCP",
+          "date": "2026-11-23 — 2026-12-12",
+          "phase": "ongoing",
+          "description": "研究データを使ったKaggleのAI・機械学習課題。最終結果待ち。",
+          "url": "https://luma.com/rdg0awcq"
+        },
+        {
+          "id": "quipu-2026",
+          "name": "Hackatón Global del Quipu 2026",
+          "date": "2026-11-27 — 2026-11-29",
+          "phase": "past",
+          "result": "not_qualified",
+          "description": "キープの計算研究課題に参加、予選通過なし。",
+          "url": "https://hackatonquipu.com/"
+        },
+        {
+          "id": "tafa-hackathon",
+          "name": "TAFA · Turismo Arequipa",
+          "phase": "past",
+          "result": "participation",
+          "description": "ハッカソン向け観光プロジェクト。",
+          "project_url": "https://github.com/phaletasss-max/tafa-arequipa"
+        },
+        {
+          "id": "nasa-space-apps-2026",
+          "name": "NASA Space Apps 2026",
+          "phase": "past",
+          "result": "participation",
+          "description": "NASA Space Apps 2026 向けプロトタイプ。",
+          "url": "https://www.spaceappschallenge.org/"
+        }
+      ],
+      "certifications": [
+        {
+          "id": "tcl-csf-cfc",
+          "name": "Cybersecurity Fundamentals Certificate",
+          "issuer": "The Cyber Ledger Academy",
+          "code": "TCL-CSF-CFC",
+          "date": "2026-11-21",
+          "valid_until": "2028-11-21",
+          "description": "Foundation レベル · 初回合格 · 91%（910/1000）。",
+          "score": "91% · 910/1000",
+          "url": "https://thecyberledger.org/verify/TCL-CERT-F3-387CDA319D"
+        }
+      ]
+    },
+    "ko": {
+      "ui": {
+        "type_label": "프로젝트 유형",
+        "types": {
+          "all": "전체",
+          "business": "제품 및 기업",
+          "personal": "개인",
+          "hackathon": "해커톤",
+          "ctf": "CTF 및 도전",
+          "research": "연구 및 프로토타입"
+        },
+        "in_development": "개발 중",
+        "events_title": "행사 및 참여",
+        "ongoing": "진행 중",
+        "past": "지난 행사",
+        "not_qualified": "참여 · 본선 미진출",
+        "participation": "참여",
+        "certifications_title": "전문 자격증",
+        "verify": "자격증 확인",
+        "event_website": "행사 웹사이트",
+        "certificate_pending": "증명서 발급 대기",
+        "valid_through": "유효 기간",
+        "cisco_title": "Cisco Networking Academy 과정 및 배지"
+      },
+      "shadow": {
+        "description": "스페인어 사이버 보안 실습 개인 플랫폼으로 개발 중이며 웹 시험판 제공.",
+        "bullets": [
+          "학습 경로와 CTF 실습 개발 중.",
+          "WSL을 통한 책임 있는 실습.",
+          "진도 기능 개발 중."
+        ],
+        "status": "개발 중"
+      },
+      "events": [
+        {
+          "id": "pucp-ai-2026",
+          "name": "Hackathon IA PUCP 2026",
+          "organizer": "DSC PUCP · IA-PUCP",
+          "date": "2026-11-23 — 2026-12-12",
+          "phase": "ongoing",
+          "description": "연구 데이터를 활용한 Kaggle AI 및 머신러닝 챌린지. 최종 결과 대기.",
+          "url": "https://luma.com/rdg0awcq"
+        },
+        {
+          "id": "quipu-2026",
+          "name": "Hackatón Global del Quipu 2026",
+          "date": "2026-11-27 — 2026-11-29",
+          "phase": "past",
+          "result": "not_qualified",
+          "description": "키푸 계산 연구 챌린지 참가, 본선 미진출.",
+          "url": "https://hackatonquipu.com/"
+        },
+        {
+          "id": "tafa-hackathon",
+          "name": "TAFA · Turismo Arequipa",
+          "phase": "past",
+          "result": "participation",
+          "description": "해커톤을 위한 관광 프로젝트.",
+          "project_url": "https://github.com/phaletasss-max/tafa-arequipa"
+        },
+        {
+          "id": "nasa-space-apps-2026",
+          "name": "NASA Space Apps 2026",
+          "phase": "past",
+          "result": "participation",
+          "description": "NASA Space Apps 2026 프로토타입.",
+          "url": "https://www.spaceappschallenge.org/"
+        }
+      ],
+      "certifications": [
+        {
+          "id": "tcl-csf-cfc",
+          "name": "Cybersecurity Fundamentals Certificate",
+          "issuer": "The Cyber Ledger Academy",
+          "code": "TCL-CSF-CFC",
+          "date": "2026-11-21",
+          "valid_until": "2028-11-21",
+          "description": "Foundation 등급 · 첫 응시 합격 · 91% (910/1000).",
+          "score": "91% · 910/1000",
+          "url": "https://thecyberledger.org/verify/TCL-CERT-F3-387CDA319D"
+        }
+      ]
+    },
+    "ru": {
+      "ui": {
+        "type_label": "Тип проекта",
+        "types": {
+          "all": "Все",
+          "business": "Продукты и бизнес",
+          "personal": "Личные",
+          "hackathon": "Хакатоны",
+          "ctf": "CTF и задачи",
+          "research": "Исследования и прототипы"
+        },
+        "in_development": "В разработке",
+        "events_title": "События и участие",
+        "ongoing": "В процессе",
+        "past": "Прошедшие события",
+        "not_qualified": "Участие · не прошёл отбор",
+        "participation": "Участие",
+        "certifications_title": "Профессиональные сертификаты",
+        "verify": "Проверить сертификат",
+        "event_website": "Сайт события",
+        "certificate_pending": "Сертификат ожидается",
+        "valid_through": "Действителен до",
+        "cisco_title": "Курсы и бейджи Cisco Networking Academy"
+      },
+      "shadow": {
+        "description": "Личная испаноязычная платформа лабораторий кибербезопасности в разработке; доступна тестовая веб-версия.",
+        "bullets": [
+          "Учебные треки и CTF-лаборатории в разработке.",
+          "Ответственная практика с WSL.",
+          "Функции прогресса в разработке."
+        ],
+        "status": "В разработке"
+      },
+      "events": [
+        {
+          "id": "pucp-ai-2026",
+          "name": "Hackathon IA PUCP 2026",
+          "organizer": "DSC PUCP · IA-PUCP",
+          "date": "2026-11-23 — 2026-12-12",
+          "phase": "ongoing",
+          "description": "Задача ИИ и машинного обучения на исследовательских данных в Kaggle. Итог ожидается.",
+          "url": "https://luma.com/rdg0awcq"
+        },
+        {
+          "id": "quipu-2026",
+          "name": "Hackatón Global del Quipu 2026",
+          "date": "2026-11-27 — 2026-11-29",
+          "phase": "past",
+          "result": "not_qualified",
+          "description": "Участие в вычислительном исследовании кипу; не прошёл отбор.",
+          "url": "https://hackatonquipu.com/"
+        },
+        {
+          "id": "tafa-hackathon",
+          "name": "TAFA · Turismo Arequipa",
+          "phase": "past",
+          "result": "participation",
+          "description": "Туристический проект для хакатона.",
+          "project_url": "https://github.com/phaletasss-max/tafa-arequipa"
+        },
+        {
+          "id": "nasa-space-apps-2026",
+          "name": "NASA Space Apps 2026",
+          "phase": "past",
+          "result": "participation",
+          "description": "Прототипы для NASA Space Apps 2026.",
+          "url": "https://www.spaceappschallenge.org/"
+        }
+      ],
+      "certifications": [
+        {
+          "id": "tcl-csf-cfc",
+          "name": "Cybersecurity Fundamentals Certificate",
+          "issuer": "The Cyber Ledger Academy",
+          "code": "TCL-CSF-CFC",
+          "date": "2026-11-21",
+          "valid_until": "2028-11-21",
+          "description": "Уровень Foundation · сдано с первой попытки · 91% (910/1000).",
+          "score": "91% · 910/1000",
+          "url": "https://thecyberledger.org/verify/TCL-CERT-F3-387CDA319D"
+        }
+      ]
+    }
+  }
+}
