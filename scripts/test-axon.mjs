@@ -23,8 +23,15 @@ try{
     assert.equal((await page.request.get(base+'/cv/Manuel-Vilcazan-CV-'+lang+'.pdf')).status(),200);
   }
   assert.equal(await page.locator('#lang-select option').count(),2);
-  assert.equal(await page.locator('#email-link').getAttribute('href'),'mailto:phaletasss@gmail.com');
-  assert.equal(await page.locator('a[href="tel:+51938764838"]').count(),1);
+  const contactData=JSON.parse(await readFile(resolve('i18n/contact.json'),'utf8'));
+  const expectedLinks={linkedin:contactData.linkedin,tryhackme:contactData.tryhackme,hackthebox:contactData.hackthebox,email:'mailto:'+contactData.email_user+'@'+contactData.email_domain};
+  assert.equal(await page.locator('#email-link').getAttribute('href'),expectedLinks.email);
+  for(const [key,url] of Object.entries(expectedLinks)){
+    const links=page.locator('[data-contact-link="'+key+'"]');
+    assert.equal(await links.count(),2);
+    for(const link of await links.all()){assert.equal(await link.getAttribute('href'),url);assert.equal(await link.isVisible(),true);}
+  }
+  assert.equal(await page.locator('a[href="tel:'+contactData.phone.replace(/[^+\d]/g,'')+'"]').count(),1);
   assert.equal(await page.locator('a[href*="wa.me"]').count(),0);
   assert.equal(await page.locator('#modal-external-link').getAttribute('href'),null);
   assert.equal((await page.request.get(base+'/assets/img/og-profile.png')).status(),200);

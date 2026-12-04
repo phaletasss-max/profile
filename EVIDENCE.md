@@ -59,3 +59,11 @@ Este documento recopila todos los datos, evidencias y precisiones pendientes de 
 - Red Hat, evidencias de ranking BlackAlpaca y fecha prevista de graduación: [PENDIENTE].
 - LinkedIn personalizado: [PENDIENTE]; se mantiene la URL anterior.
 - ES/EN activos; traducciones archivadas fuera del sitio público.
+
+## Revisión de CV y contacto — 4 de diciembre de 2026
+- [PENDIENTE] Confirmar URL nueva de LinkedIn, email, TryHackMe y perfil HTB; el borrador conserva los destinos previamente registrados.
+- [PENDIENTE] Confirmar continuidad de la práctica (último dato del titular: vigente desde noviembre de 2025) y sector publicable sin identificar a la empresa.
+- [PENDIENTE] HTB Cyber Apocalypse: el registro previo consignaba puesto 133, 66,500 puntos y 133/136 retos. No se presupone que sean correctos; se solicita clasificación oficial y número real de retos resueltos (equipo o individual). Las métricas se omiten del borrador público hasta confirmación.
+- [PENDIENTE] BlackAlpaca: el registro previo consignaba puesto 20 y 4,685 puntos del equipo ShadowBytes; se requiere captura o URL oficial de clasificación. Se muestra participación neutral en el borrador.
+- [PENDIENTE] Hack the Andes: se conserva el puesto 3 y 100/100 ya registrados; confirmar si el Top 20 público correspondía a una etapa o clasificación distinta. No se publica una interpretación inventada.
+- Los PDF públicos no incluyen teléfono. La web conserva el teléfono previamente autorizado; los documentos históricos y el historial Git no se eliminan.

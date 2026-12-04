@@ -8,8 +8,10 @@ ES/EN are the only published languages. Edit i18n/es.json and i18n/en.json as co
 3. Run npm run build:cv (generates both PDFs, social PNG and release manifest).
 4. Run npm run build (fails if the CV/source hashes are stale; stages only approved files in dist).
 5. Run node scripts/test-axon.mjs.
-6. Commit generated files with source changes and review PR. On audit/pre-postulacion, Prepare reviewed CV release performs these steps and commits only to that review branch. Production merges require explicit approval.
+6. Commit generated files with source changes and review PR. On audit/cv-contact-review, Prepare reviewed CV release performs these steps and commits only to that review branch. Production merges require explicit approval.
 
 The SEO indexation setting is approved for production. CSP is Report-Only pending browser validation; other security headers are enforced. Git history and archived files are not anonymized by this change; do not treat a public repository as confidential.
 
 Pending: verify new LinkedIn URL before changing i18n/contact.json; confirm secondary WhatsApp before publishing it; external URLs and missing evidence; replace FireCal screenshot with clean evidence; confirm academic expected graduation date. Internship remains current from Nov 2025. No unconfirmed CTF rankings or metrics have been added.
+
+Public CVs in `cv/Manuel-Vilcazan-CV-{es,en}.pdf` omit the telephone number. The web contact number remains as previously approved; this is not retroactive redaction of Git history. Update LinkedIn, email, TryHackMe and HTB via `i18n/contact.json` before rebuilding. Review unresolved factual details in `EVIDENCE.md`.

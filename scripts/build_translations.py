@@ -9,7 +9,10 @@ for entry in config["languages"]:
     path = root / (code + ".json")
     data = json.loads(path.read_text(encoding="utf-8"))
     identity = data["identity"]
-    identity["links"]["linkedin"] = contact["linkedin"]
+    for key in ("linkedin", "tryhackme", "hackthebox"):
+        identity["links"][key] = contact[key]
+    for key in ("tryhackme", "hackthebox"):
+        data["competencies"]["platforms"][key]["url"] = contact[key]
     for key in ("email_user", "email_domain", "phone"):
         identity[key] = contact[key]
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

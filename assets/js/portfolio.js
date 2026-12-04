@@ -98,7 +98,9 @@
     }
 
     document.querySelectorAll('[data-contact-link]').forEach(function(a) {
-      var url = safeUrl(data.identity.links[a.dataset.contactLink]);
+      var key = a.dataset.contactLink;
+      var email = String(data.identity.email_user || '') + '@' + String(data.identity.email_domain || '');
+      var url = key === 'email' ? (/^[^\s@<>?#]+@[^\s@<>?#]+\.[^\s@<>?#]+$/.test(email) ? 'mailto:' + email : '') : safeUrl(data.identity.links[key]);
       a.hidden = !url;
       if (url) a.href = url; else a.removeAttribute('href');
     });

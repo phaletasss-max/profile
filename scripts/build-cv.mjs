@@ -71,7 +71,6 @@ function renderCvHtml(lang, data) {
       <div class="cv-title">${escapeHtml(data.identity.title)}</div>
       <div class="contact-line">
         <span><a href="mailto:${email}">${email}</a></span>
-        <span>${escapeHtml(data.identity.phone_label)}: <a href="tel:${escapeHtml(data.identity.phone.replace(/[^+\d]/g, ''))}">${escapeHtml(data.identity.phone)}</a></span>
 
         <span><a href="${escapeHtml(data.identity.links.linkedin)}" target="_blank">LinkedIn</a></span>
         <span><a href="${data.identity.links.github}" target="_blank">GitHub</a></span>
@@ -142,7 +141,7 @@ function renderCvHtml(lang, data) {
       <ul class="ctf-list">
         ${data.competencies.ctf_competitions.map(c => `
           <li>
-            <strong>${escapeHtml(c.name)}</strong>: ${escapeHtml(c.official_event)} — 
+            <strong>${escapeHtml(c.official_event || c.name)}</strong> — 
             <span class="tag-badge">${escapeHtml(c.badge)}</span>
             <span style="color: #64748b;">(${escapeHtml(c.date)})</span>.
             ${escapeHtml(c.description)}

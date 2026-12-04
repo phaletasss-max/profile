@@ -86,7 +86,10 @@
       "evidence": "Evidence",
       "ranking": "Ranking",
       "ranking_caption": "Competition standings",
-      "language_error": "Unable to load this language."
+      "language_error": "Unable to load this language.",
+      "email_btn": "Email",
+      "tryhackme_btn": "TryHackMe ↗",
+      "hackthebox_btn": "Hack The Box ↗"
     },
     "filters": {
       "aria_label": "Filter projects",
@@ -150,7 +153,8 @@
       "event_website": "Event website",
       "certificate_pending": "Certificate pending issuance",
       "valid_through": "Valid through",
-      "cisco_title": "Cisco Networking Academy courses & badges"
+      "cisco_title": "Cisco Networking Academy courses & badges",
+      "project_entry": "Independent project"
     }
   },
   "about_pillars": [
@@ -173,7 +177,7 @@
   "education": [
     {
       "institution": "SENATI CFP Arequipa",
-      "degree": "Cybersecurity Engineering (Technical Program)",
+      "degree": "Technical Program in Cybersecurity, SENATI (eligible for credit transfer toward an engineering degree)",
       "period": "2025 – 2027 (expected)",
       "status": "Currently in 4th semester",
       "details": "Technical curriculum focused on network security, secure system administration, vulnerability analysis, and incident response."
@@ -304,7 +308,7 @@
       "category": "nasa web sw",
       "description": "Geospatial prototype combining MODIS and VIIRS satellite fire activity data (2001–2025) into an interactive map, seasonal calendar and trend analysis.",
       "bullets": [
-        "Practice frontend prototype for NASA Space Apps 2026 (late team registration)",
+        "Independent frontend practice prototype based on NASA Space Apps 2026 challenges.",
         "Harmonized MODIS and VIIRS thermal anomaly time series in geospatial cells",
         "React, TypeScript and Python data processing"
       ],
@@ -486,11 +490,9 @@
       {
         "name": "BlackAlpaca CTF (BLKALP) 2026",
         "official_event": "BlackAlpaca CTF (BLKALP) 2026",
-        "badge": "Rank #20 (4,685 points) — Team ShadowBytes",
-        "score": "4,685",
+        "badge": "Team ShadowBytes · Participation",
         "date": "Nov 2026",
-        "description": "Team competition involving web security, cryptography, digital forensics and privilege escalation; recorded ranking pending supporting evidence.",
-        "certificate_status": "Certificate pending issuance"
+        "description": "Team-based cybersecurity competition focused on web security, cryptography, digital forensics and privilege escalation."
       },
       {
         "id": "kasp-2026",
@@ -511,11 +513,9 @@
         "name": "Hack The Box Cyber Apocalypse CTF 2026: The Salt Crown",
         "official_event": "Hack The Box Cyber Apocalypse CTF 2026: The Salt Crown (Red Team)",
         "team": "AQP-TEAM",
-        "rank": "Rank 133",
-        "badge": "Rank 133 · First CTF",
-        "score": "66,500 points (133/136 challenges)",
+        "badge": "Team AQP-TEAM · Participation",
         "date": "24–29 Jul 2026",
-        "description": "First official CTF; red-team competition with AQP-TEAM, ranked 133 globally with 133 of 136 challenges solved.",
+        "description": "Red-team cybersecurity competition with AQP-TEAM, focused on solving challenges in authorized lab environments.",
         "preview_image": "photos/preview-xxaquelarrexx-redteam.webp",
         "original_file": "photos/Certificate-xxaquelarrexx-redteam.pdf",
         "is_pdf": true
@@ -571,7 +571,7 @@
         "badge": "Rank 3 · 100/100",
         "score": "100/100 points",
         "date": "17–18 Oct 2026",
-        "description": "Public top 20 (100 participants, 30 hours). Audited an AI-generated job scheduler and improved reliability under production-like conditions; recorded official rank 3.",
+        "description": "Audited an AI-generated job scheduler and improved reliability under production-like conditions.",
         "url": "https://hacktheandes.com/",
         "is_pdf": false
       }
@@ -692,7 +692,7 @@
         "organizer": "DSC PUCP · IA-PUCP",
         "date": "2026-11-23 — 2026-12-12",
         "phase": "ongoing",
-        "description": "AI and machine learning challenge using research data on Kaggle. Final result pending.",
+        "description": "Participation in an AI and machine learning competition using research datasets on Kaggle.",
         "url": "https://luma.com/rdg0awcq"
       },
       {
@@ -700,8 +700,8 @@
         "name": "Hackatón Global del Quipu 2026",
         "date": "2026-11-27 — 2026-11-29",
         "phase": "past",
-        "result": "not_qualified",
-        "description": "Participated in the computational quipu research challenge; did not qualify.",
+        "result": "participation",
+        "description": "Participation in a computational research challenge focused on quipu analysis.",
         "url": "https://hackatonquipu.com/"
       },
       {
@@ -716,8 +716,8 @@
         "id": "nasa-space-apps-2026",
         "name": "NASA Space Apps 2026",
         "phase": "past",
-        "result": "participation",
-        "description": "Practice prototypes developed for NASA Space Apps 2026; team registration was late.",
+        "result": "project_entry",
+        "description": "Independent engineering prototypes developed around NASA Space Apps 2026 challenges.",
         "url": "https://www.spaceappschallenge.org/"
       }
     ],
