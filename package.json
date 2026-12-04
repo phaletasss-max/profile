@@ -6,8 +6,8 @@
   "type": "module",
   "scripts": {
     "build:translations": "python3 scripts/build_translations.py && python3 scripts/bundle_i18n.py",
-    "build:cv": "node scripts/build-cv.mjs",
-    "build": "npm run build:translations"
+    "build:cv": "npm run build:translations && node scripts/build-cv.mjs && node scripts/release-assets.mjs --generate",
+    "build": "npm run build:translations && node scripts/release-assets.mjs --stage"
   },
   "devDependencies": {
     "playwright": "^1.65.0"

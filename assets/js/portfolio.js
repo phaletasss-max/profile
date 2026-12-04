@@ -16,11 +16,21 @@
       .replace(/"/g, '&quot;');
   }
 
+  function safeUrl(value, localOnly) {
+    if (typeof value !== 'string' || !value.trim() || value.startsWith('#')) return '';
+    try {
+      var u = new URL(value, document.baseURI);
+      if (u.username || u.password) return '';
+      if (u.origin === location.origin && !/^[a-z][a-z0-9+.-]*:/i.test(value) && !value.startsWith('//')) return u.pathname + u.search + u.hash;
+      if (!localOnly && u.protocol === 'https:') return u.href;
+    } catch (e) {}
+    return '';
+  }
   // 1. Detect language: ?lang=xx -> localStorage -> navigator.language -> es
   function detectInitialLanguage() {
     var supported = (i18nBundle.config.languages || []).map(function (l) { return l.code; });
     if (!supported.length) {
-      supported = ['es', 'en', 'pt', 'fr', 'de', 'it', 'zh', 'ja', 'ko', 'ru'];
+      supported = ['es', 'en'];
     }
 
     // URL parameter
@@ -46,7 +56,7 @@
       }
     }
 
-    return i18nBundle.config.default || 'es';
+    return i18nBundle.config.default || 'en';
   }
 
   // Load language JSON (from bundle or fetch)
@@ -87,6 +97,13 @@
       if (metaDesc && data.meta.description) metaDesc.setAttribute('content', data.meta.description);
     }
 
+    document.querySelectorAll('[data-contact-link]').forEach(function(a) {
+      var url = safeUrl(data.identity.links[a.dataset.contactLink]);
+      a.hidden = !url;
+      if (url) a.href = url; else a.removeAttribute('href');
+    });
+    var languageSelector = document.getElementById('lang-select');
+    if (languageSelector) languageSelector.setAttribute('aria-label', data.ui.nav.language_selector_aria);
     // Update CV download links
     var cvUrl = 'cv/Manuel-Vilcazan-CV-' + langCode + '.pdf';
     var navCv = document.getElementById('nav-cv-link');
@@ -172,7 +189,7 @@
           '<ul class="t-bullets">' +
             exp.bullets.map(function (b) {
               if (b && typeof b === 'object' && b.url) {
-                return '<li><a href="' + esc(b.url) + '" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;" onmouseover="this.style.textDecoration=\'underline\'" onmouseout="this.style.textDecoration=\'none\'">' + esc(b.text) + '</a></li>';
+                return '<li><a href="' + esc(safeUrl(b.url)) + '" target="_blank" rel="noopener" style="color:var(--accent);text-decoration:none;">' + esc(b.text) + '</a></li>';
               }
               return '<li>' + esc(b) + '</li>';
             }).join('') +
@@ -197,8 +214,8 @@
         var isFeatured = p.featured ? ' featured' : '';
         var imgHtml = '';
         if (p.image) {
-          imgHtml = '<div class="card-img-wrap" data-full="' + esc(p.image_full || p.image) + '" data-title="' + esc(p.title) + '" data-caption="' + esc(p.description) + '">' +
-            '<img src="' + esc(p.image) + '" alt="' + esc(p.image_alt || p.title) + '" loading="lazy">' +
+          imgHtml = '<div class="card-img-wrap" data-full="' + esc(safeUrl(p.image_full || p.image, true)) + '" data-title="' + esc(p.title) + '" data-caption="' + esc(p.description) + '">' +
+            '<img src="' + esc(safeUrl(p.image, true)) + '" alt="' + esc(p.image_alt || p.title) + '" loading="lazy">' +
             '<span class="card-img-overlay mono">🔍 ' + esc(data.ui.actions.view_preview || 'Ver evidencia') + '</span>' +
             '</div>';
         }
@@ -216,7 +233,7 @@
             if (l.status_only) {
               return '<span class="status">' + esc(l.label) + '</span>';
             }
-            return '<a href="' + esc(l.url) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>';
+            return '<a href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>';
           }).join('') + (p.status ? '<span class="status' + (p.id === 'shadowbytes' ? ' status-development' : '') + '">' + esc(p.status) + '</span>' : '') + '</div>';
         } else if (p.status) {
           linksHtml = '<div class="links"><span class="status">' + esc(p.status) + '</span></div>';
@@ -242,7 +259,7 @@
       var credentials = document.getElementById('professional-certifications');
       if (credentials) credentials.innerHTML = '<h3 class="subsection-heading">[' + esc(portfolioUI.certifications_title) + ']</h3>' +
         (data.competencies.professional_certifications || []).map(function(c) {
-          return '<article class="cert-card credential-entry"><span class="kind">' + esc(c.issuer) + '</span><h3 class="cert-title">' + esc(c.name) + '</h3><div class="cert-meta">' + esc(c.code) + ' · ' + esc(c.date) + '</div><p>' + esc(c.description) + '</p><p class="cert-meta">' + esc(portfolioUI.valid_through) + ' ' + esc(c.valid_until) + '</p><a class="cert-preview-btn mono" href="' + esc(c.url) + '" target="_blank" rel="noopener noreferrer">' + esc(portfolioUI.verify) + ' ↗</a></article>';
+          return '<article class="cert-card credential-entry"><span class="kind">' + esc(c.issuer) + '</span><h3 class="cert-title">' + esc(c.name) + '</h3><div class="cert-meta">' + esc(c.code) + ' · ' + esc(c.date) + '</div><p>' + esc(c.description) + '</p><p class="cert-meta">' + esc(portfolioUI.valid_through) + ' ' + esc(c.valid_until) + '</p><a class="cert-preview-btn mono" href="' + esc(safeUrl(c.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(portfolioUI.verify) + ' ↗</a></article>';
         }).join('');
       var events = document.getElementById('portfolio-events');
       if (events) events.innerHTML = '<h3 class="subsection-heading">[' + esc(portfolioUI.events_title) + ']</h3>' +
@@ -251,8 +268,8 @@
           return '<h4 class="event-phase">' + esc(portfolioUI[phase]) + '</h4>' + items.map(function(e) {
             return '<article class="cert-card event-entry" data-phase="' + esc(phase) + '"><div class="cert-top"><h3 class="cert-title">' + esc(e.name) + '</h3><span class="event-status">' + esc(portfolioUI[e.result || phase]) + '</span></div>' +
             '<div class="cert-meta">' + esc([e.organizer,e.date].filter(Boolean).join(' · ')) + '</div><p>' + esc(e.description) + '</p>' +
-            (e.url ? '<a class="cert-preview-btn mono" href="' + esc(e.url) + '" target="_blank" rel="noopener noreferrer">' + esc(portfolioUI.event_website) + ' ↗</a>' : '') +
-            (e.project_url ? '<a class="cert-preview-btn mono" href="' + esc(e.project_url) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' : '') + '</article>';
+            (e.url ? '<a class="cert-preview-btn mono" href="' + esc(safeUrl(e.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(portfolioUI.event_website) + ' ↗</a>' : '') +
+            (e.project_url ? '<a class="cert-preview-btn mono" href="' + esc(safeUrl(e.project_url)) + '" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' : '') + '</article>';
           }).join('');
         }).join('');
     }
@@ -264,22 +281,22 @@
         var actionsHtml = '';
         if (c.certificate_status) { actionsHtml += '<span class="cert-meta">' + esc(c.certificate_status) + '</span>'; }
         if (c.preview_image) {
-          actionsHtml += '<button class="cert-preview-btn mono" type="button" data-full="' + esc(c.preview_image) + '" data-title="' + esc(c.name) + '" data-caption="' + esc(c.description) + '" data-ext="' + esc(c.original_file || '') + '">' +
+          actionsHtml += '<button class="cert-preview-btn mono" type="button" data-full="' + esc(safeUrl(c.preview_image, true)) + '" data-title="' + esc(c.name) + '" data-caption="' + esc(c.description) + '" data-ext="' + esc(safeUrl(c.original_file || '', true)) + '">' +
             '🔍 ' + esc(data.ui.actions.view_preview || 'Ver evidencia') +
             '</button>';
         }
         if (c.ranking_image) {
-          actionsHtml += '<button class="cert-preview-btn mono" type="button" data-full="' + esc(c.ranking_image) + '" data-title="Ranking · ' + esc(c.name) + '" data-caption="Tabla de clasificación general">' +
+          actionsHtml += '<button class="cert-preview-btn mono" type="button" data-full="' + esc(safeUrl(c.ranking_image, true)) + '" data-title="Ranking · ' + esc(c.name) + '" data-caption="Tabla de clasificación general">' +
             '📊 ' + esc(data.ui.actions.view_preview || 'Ver ranking') +
             '</button>';
         }
         if (c.is_pdf && c.original_file) {
-          actionsHtml += '<a class="cert-preview-btn mono" href="' + esc(c.original_file) + '" target="_blank" rel="noopener">' +
+          actionsHtml += '<a class="cert-preview-btn mono" href="' + esc(safeUrl(c.original_file)) + '" target="_blank" rel="noopener">' +
             esc(data.ui.actions.open_pdf || 'Abrir PDF ↗') +
             '</a>';
         }
         if (c.url && !c.preview_image && !c.is_pdf) {
-          actionsHtml += '<a class="cert-preview-btn mono" href="' + esc(c.url) + '" target="_blank" rel="noopener">hacktheandes.com ↗</a>';
+          actionsHtml += '<a class="cert-preview-btn mono" href="' + esc(safeUrl(c.url)) + '" target="_blank" rel="noopener">hacktheandes.com ↗</a>';
         }
 
         return '<div class="cert-card">' +
@@ -301,8 +318,8 @@
       var ps = data.competencies.platforms.portswigger;
       platBox.innerHTML = '<h3>' + esc(ps.title) + '</h3>' +
         '<div class="portswigger-badge">' + esc(ps.stat) + '</div>' +
-        '<p class="platforms-text"><strong>' + esc(data.ui.filters.all ? 'Temas' : 'Topics') + ':</strong> ' + esc(ps.topics) + '</p>' +
-        '<div class="platforms-tools"><strong>' + esc(data.ui.filters.all ? 'Herramientas' : 'Tools') + ':</strong> ' + esc(ps.tools) + '</div>';
+        '<p class="platforms-text"><strong>' + esc(data.ui.actions.topics) + ':</strong> ' + esc(ps.topics) + '</p>' +
+        '<div class="platforms-tools"><strong>' + esc(data.ui.actions.tools) + ':</strong> ' + esc(ps.tools) + '</div>';
     }
 
     // Cisco Courses
@@ -349,20 +366,20 @@
       var u = data.identity.email_user;
       var d = data.identity.email_domain;
       var fullEmail = u + '@' + d;
-      emailMount.innerHTML = '✉️ <a href="mailto:' + fullEmail + '" id="email-link">' + fullEmail + '</a>' +
-        '<button class="copy-btn mono" id="copy-email-btn" type="button">' + esc(data.ui.actions.copy_email || 'Copiar') + '</button>';
-
-      emailMount.innerHTML += '<span>' + esc(data.identity.phone_label) + ': <a href="tel:+51938764838">' + esc(data.identity.phone) + '</a></span>' +
-        '<span>WhatsApp: <a href="https://wa.me/51921378349" target="_blank" rel="noopener">' + esc(data.identity.whatsapp) + '</a></span>';
+      var phone = String(data.identity.phone || '').replace(/[^+\d]/g, '');
+      emailMount.innerHTML = '<a href="mailto:' + esc(fullEmail) + '" id="email-link">' + esc(fullEmail) + '</a>' +
+        '<button class="copy-btn mono" id="copy-email-btn" type="button">' + esc(data.ui.actions.copy_email) + '</button>' +
+        '<span>' + esc(data.identity.phone_label) + ': <a href="tel:' + esc(phone) + '">' + esc(data.identity.phone) + '</a></span>';
       var copyBtn = document.getElementById('copy-email-btn');
       if (copyBtn) {
         copyBtn.addEventListener('click', function () {
+          if (!navigator.clipboard) { copyBtn.textContent = data.ui.actions.copy_failed; return; }
           navigator.clipboard.writeText(fullEmail).then(function () {
             copyBtn.textContent = esc(data.ui.actions.email_copied || '¡Copiado!');
             setTimeout(function () {
               copyBtn.textContent = esc(data.ui.actions.copy_email || 'Copiar');
             }, 2000);
-          });
+          }).catch(function () { copyBtn.textContent = data.ui.actions.copy_failed; });
         });
       }
     }
@@ -370,7 +387,7 @@
     // AI Translation Notice in Footer
     var aiNoticeContainer = document.getElementById('ai-notice-container');
     if (aiNoticeContainer) {
-      if (langCode !== 'es' && langCode !== 'en') {
+      if (data.ui.sections.ai_translation_notice) {
         aiNoticeContainer.innerHTML = '<div class="ai-notice">⚡ ' + esc(data.ui.sections.ai_translation_notice || 'Traducción asistida por IA') + '</div>';
       } else {
         aiNoticeContainer.innerHTML = '';
@@ -425,18 +442,19 @@
   var lastLightboxTrigger = null;
   function openLightbox(src, title, caption, extUrl) {
     if (!modal) return;
+    var safeSrc = safeUrl(src, true);
+    if (!safeSrc) return;
     lastLightboxTrigger = document.activeElement;
-    modalImg.src = src;
-    modalImg.alt = title || '';
-    modalTitle.textContent = title || 'Evidencia';
+    modalImg.src = safeSrc;
+    modalImg.alt = title || activeData.ui.actions.evidence;
+    modalTitle.textContent = title || activeData.ui.actions.evidence;
     modalCaption.textContent = caption || '';
-    if (extUrl) {
-      modalExtLink.href = extUrl;
-      modalExtLink.style.display = 'inline-flex';
-    } else {
-      modalExtLink.href = src;
-      modalExtLink.style.display = 'inline-flex';
-    }
+    var original = safeUrl(extUrl, true);
+    modalExtLink.hidden = !original;
+    if (original) {
+      modalExtLink.href = original;
+      modalExtLink.textContent = /\.pdf$/i.test(original) ? activeData.ui.actions.open_pdf : activeData.ui.actions.view_original;
+    } else modalExtLink.removeAttribute('href');
     modal.classList.add('open');
     modal.setAttribute('aria-hidden', 'false');
     modal.focus();
@@ -446,7 +464,9 @@
     if (!modal) return;
     modal.classList.remove('open');
     modal.setAttribute('aria-hidden', 'true');
-    modalImg.src = '';
+    modalImg.removeAttribute('src');
+    modalExtLink.hidden = true;
+    modalExtLink.removeAttribute('href');
     if (lastLightboxTrigger && lastLightboxTrigger.isConnected) lastLightboxTrigger.focus();
   }
 
@@ -474,7 +494,7 @@
         var full = trig.getAttribute('data-full');
         var title = trig.getAttribute('data-title');
         var cap = trig.getAttribute('data-caption');
-        var ext = trig.getAttribute('data-ext') || full;
+        var ext = trig.getAttribute('data-ext') || (trig.classList.contains('card-img-wrap') ? full : '');
         openLightbox(full, title, cap, ext);
       };
     });
@@ -535,7 +555,9 @@
   function setLanguage(langCode) {
     fetchLanguageData(langCode, function (err, data) {
       if (err || !data) {
-        console.error('Error switching language:', err);
+        var sel = document.getElementById('lang-select');
+        if (sel) sel.value = currentLang;
+        if (activeData) document.getElementById('language-status').textContent = activeData.ui.actions.language_error;
         return;
       }
       renderAll(data, langCode);

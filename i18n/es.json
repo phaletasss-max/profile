@@ -4,20 +4,20 @@
     "reviewed": true
   },
   "meta": {
-    "title": "Manuel Vilcazan — Portafolio & CV",
-    "description": "Estudiante de Ingeniería en Ciberseguridad. CTFs, laboratorios para la comunidad, hardware con ESP32 y software en producción.",
-    "og_title": "Manuel Vilcazan — Ciberseguridad · Dev · Maker",
-    "og_description": "CTFs, laboratorios para la comunidad, hardware con ESP32 y software en producción."
+    "title": "Manuel Vilcazan Mendoza | Cybersecurity & Infrastructure Analyst",
+    "description": "Portafolio profesional de ciberseguridad, operación de infraestructura y automatización de seguridad.",
+    "og_title": "Manuel Vilcazan Mendoza | Cybersecurity & Infrastructure Analyst",
+    "og_description": "Cybersecurity, infrastructure operations and security automation."
   },
   "identity": {
     "name": "Manuel Vilcazan Mendoza",
-    "title": "Estudiante de Ingeniería en Ciberseguridad",
-    "eyebrow": "// ciberseguridad · dev · maker",
+    "title": "Analista de Ciberseguridad e Infraestructura · Automatización de Seguridad",
+    "eyebrow": "Analista de Ciberseguridad e Infraestructura · Automatización de Seguridad",
     "location": "Arequipa, Perú",
-    "availability": "Disponible para prácticas pre-profesionales y empleo (Presencial / Remoto — Disponibilidad de reubicación)",
+    "availability": "Disponible para oportunidades en ciberseguridad e infraestructura · Presencial / Remoto · Disponibilidad de reubicación",
     "email_user": "phaletasss",
     "email_domain": "gmail.com",
-    "summary": "Estudiante de Ingeniería en Ciberseguridad (4.º ciclo, SENATI). No me quedo en resolver retos: construyo laboratorios para la comunidad, hardware con microcontroladores y software que hoy está en producción en empresas reales. | IA, Agentes y Automatización: Claude Code, Ollama, DeepSeek, Gemini, ChatGPT, Automatización con Python, Análisis de datos / Excel.",
+    "summary": "Enfocado en ciberseguridad, operación de infraestructura y automatización de seguridad. Experiencia práctica en monitoreo técnico, recuperación automatizada de conexiones, supervisión de procesos, gestión de registros, infraestructura de red e integración de software. Desarrollo herramientas defensivas y documento evaluaciones de seguridad en laboratorios autorizados.",
     "links": {
       "github": "https://github.com/phaletasss-max",
       "linkedin": "https://www.linkedin.com/in/manvel-mendoz4-62993a383/",
@@ -28,19 +28,19 @@
     "stats": [
       {
         "value": "10",
-        "label": "retos de HTB documentados con writeup"
+        "label": "writeups de HTB documentados"
       },
       {
         "value": "6",
-        "label": "categorías CTF: web, pwn, rev, crypto, forensics, blockchain"
+        "label": "áreas CTF: web, pwn, reversing, crypto, forensics, blockchain"
       },
       {
         "value": "3",
-        "label": "sitios en producción"
+        "label": "sitios web desplegados para clientes"
       },
       {
         "value": "2",
-        "label": "prototipos con ESP32 construidos de punta a punta"
+        "label": "prototipos ESP32 construidos"
       }
     ],
     "languages": [
@@ -54,7 +54,6 @@
       }
     ],
     "phone": "+51 938 764 838",
-    "whatsapp": "+51 921 378 349",
     "phone_label": "Teléfono / Llamadas"
   },
   "ui": {
@@ -80,7 +79,14 @@
       "close_modal": "Cerrar",
       "view_preview": "Ver evidencia",
       "open_pdf": "Abrir PDF ↗",
-      "view_original": "Ver imagen completa ↗"
+      "view_original": "Ver imagen completa ↗",
+      "topics": "Temas",
+      "tools": "Herramientas",
+      "copy_failed": "Selecciona y copia el correo.",
+      "evidence": "Evidencia",
+      "ranking": "Clasificación",
+      "ranking_caption": "Tabla de clasificación",
+      "language_error": "No se pudo cargar este idioma."
     },
     "filters": {
       "aria_label": "Filtrar proyectos",
@@ -102,26 +108,26 @@
     "sections": {
       "about_num": "01",
       "about_title": "Sobre mí",
-      "about_sub": "Mi perfil es híbrido: pienso como atacante, construyo como desarrollador y armo mi propio hardware. Me gusta cerrar el ciclo completo, desde la idea hasta que alguien la usa.",
+      "about_sub": "Trabajo práctico en evaluación de seguridad, herramientas defensivas, confiabilidad de infraestructura y sistemas embebidos.",
       "education_num": "02",
       "education_title": "Educación",
       "education_sub": "Formación técnica rigurosa en ciberseguridad, complementada con autoaprendizaje continuo y proyección universitaria.",
       "experience_num": "03",
       "experience_title": "Experiencia",
-      "experience_sub": "Práctica aplicada en empresas y despliegues reales en producción, desde visión artificial hasta sistemas de planta y desarrollo web.",
+      "experience_sub": "Monitoreo técnico, infraestructura de red, automatización de procesos e integración de software.",
       "projects_num": "04",
       "projects_title": "Proyectos",
-      "projects_sub": "Sistemas en producción, herramientas de seguridad, desarrollos de hardware y prototipos espaciales.",
+      "projects_sub": "Herramientas defensivas, laboratorios autorizados, sistemas empresariales y prototipos de ingeniería.",
       "competencies_num": "05",
       "competencies_title": "Certificaciones, CTFs y Cursos",
       "competencies_sub": "Participación activa en competencias internacionales de ciberseguridad, rutas formativas y laboratorios técnicos.",
       "stack_num": "06",
       "stack_title": "Stack",
       "stack_sub": "Herramientas, tecnologías y entornos que empleo en análisis de seguridad, desarrollo y hardware.",
-      "contact_title": "¿Construimos algo?",
-      "contact_sub": "Busco equipos donde pueda romper cosas, arreglarlas y ponerlas en producción. Lo más rápido es contactarme por LinkedIn o enviarme un correo.",
+      "contact_title": "Contacto profesional",
+      "contact_sub": "Enfocado en evaluar, asegurar y operar sistemas e infraestructura resiliente en producción.",
       "footer_copy": "© 2026 Manuel Vilcazan Mendoza",
-      "ai_translation_notice": "Traducción asistida por IA"
+      "ai_translation_notice": ""
     },
     "portfolio": {
       "type_label": "Tipo de proyecto",
@@ -150,18 +156,18 @@
   "about_pillars": [
     {
       "ico": "red / blue",
-      "title": "Seguridad ofensiva y defensiva",
-      "text": "Compito en CTFs de Hack The Box con mi equipo, avanzo en rutas de TryHackMe y construyo herramientas defensivas propias."
+      "title": "Evaluación de seguridad",
+      "text": "Laboratorios autorizados, análisis de vulnerabilidades, CTF y herramientas defensivas."
     },
     {
-      "ico": "dev",
-      "title": "Software que se usa",
-      "text": "Webs en vivo para empresas textiles del sur del Perú y un sistema de etiquetado industrial para planta."
+      "ico": "ops",
+      "title": "Confiabilidad de infraestructura",
+      "text": "Monitoreo técnico, recuperación automatizada, supervisión de procesos, registros y soporte de red."
     },
     {
-      "ico": "maker",
-      "title": "Hardware e IoT",
-      "text": "Prototipos con ESP32: control biométrico con enclosure diseñado e impreso en 3D, e intercomunicadores para planta."
+      "ico": "iot",
+      "title": "Ingeniería e IoT",
+      "text": "Prototipos ESP32 para control de acceso biométrico y comunicaciones industriales."
     }
   ],
   "education": [
@@ -175,38 +181,27 @@
   ],
   "experience": [
     {
-      "role": "Practicante Pre-Profesional de Ciberseguridad y Sistemas",
-      "company": "Innovatech CMC E.I.R.L.",
+      "role": "Practicante preprofesional de Ciberseguridad y Sistemas",
+      "company": "Empresa reservada",
       "location": "Arequipa, Perú",
       "period": "Nov. 2025 – Actualidad",
       "bullets": [
-        "Sistema de monitoreo y análisis de actividad con cámaras Hikvision (6 cámaras): pipeline RTSP + FFmpeg + YOLOv8 + tracking, implementando identidad lógica por persona (sin reconocimiento facial ni biométrico).",
-        "Persistencia en base de datos SQLite (eventos, detecciones, sesiones), reconexión automática de streams, servicio watchdog de procesos, backups con verificación de integridad y rotación de logs.",
-        "Interfaz web en React + TypeScript + Tailwind para visualización en tiempo real del estado de cámaras, actividad de planta e historial de eventos.",
-        "Apoyo en infraestructura física de red: tendido y ponchado de cableado estructurado UTP con conectores RJ45, e integración de un NVR para monitoreo por parte de gerencia."
+        "Implementación de monitoreo técnico y análisis de actividad para un sistema de videovigilancia de seis cámaras mediante RTSP, FFmpeg, YOLOv8 y seguimiento lógico sin reconocimiento facial.",
+        "Automatización de reconexión de streams y supervisión de procesos; persistencia de eventos en SQLite, rotación de registros y verificación de integridad de respaldos.",
+        "Desarrollo de interfaz de monitoreo en tiempo real con React, TypeScript y Tailwind.",
+        "Apoyo a infraestructura de red mediante cableado estructurado UTP/RJ45 e integración NVR."
       ]
     },
     {
-      "role": "Desarrollador Freelance & Proyectos para Clientes",
-      "company": "Clientes en el sur del Perú",
+      "role": "Desarrollador freelance y proyectos para clientes",
+      "company": "Clientes reservados",
       "location": "Arequipa, Perú",
       "period": "Ene. 2026 – Jul. 2026",
       "bullets": [
-        {
-          "text": "Crispitex: Sitio web corporativo con cotizador inmediato y logística hacia el sur del Perú para fábrica textil de napa siliconada y almohadas.",
-          "url": "https://crispitex.pe/"
-        },
-        {
-          "text": "AlSimTex: Catálogo digital responsive en Vue para mayoristas y minoristas de ropa de cama y protectores.",
-          "url": "https://www.alsimtex.com/"
-        },
-        {
-          "text": "Camitex: Tienda en línea de ropa de cama desplegada para distribución en el sur del país.",
-          "url": "https://camitex-aqp.vercel.app/"
-        },
-        "Sistema unificado de impresión y etiquetado industrial para impresoras Godex (GE305) y Zebra con trazabilidad por escaneo de códigos QR y de barras.",
-        "Red de intercomunicadores industriales con ESP32 y Progressive Web App (PWA) para comunicación directa entre oficina y taller de planta.",
-        "Despliegues e integraciones ejecutados bajo requerimiento de Innovatech, apalancando herramientas de IA y automatización."
+        "Entrega de tres proyectos web para clientes del sector textil: sitio de cotizaciones, catálogo responsive en Vue y tienda en línea.",
+        "Integración de impresión y etiquetado industrial con trazabilidad QR y códigos de barras para equipos Godex y Zebra.",
+        "Desarrollo de intercomunicadores ESP32/PWA entre oficina y taller.",
+        "Apoyo a despliegues e integraciones de software con automatización y herramientas de IA."
       ]
     }
   ],
@@ -214,10 +209,10 @@
     {
       "id": "shadowbytes",
       "title": "ShadowBytes",
-      "kind": "Personales",
+      "kind": "Personal · laboratorio",
       "category": "sec web",
       "featured": true,
-      "description": "Plataforma personal de laboratorios guiados de ciberseguridad en español, actualmente en desarrollo; dispone de una versión web de prueba.",
+      "description": "Plataforma de formación práctica en ciberseguridad orientada al análisis de vulnerabilidades, laboratorios controlados y aprendizaje en Linux. En desarrollo, con versión web de prueba y ejercicios diseñados para WSL.",
       "bullets": [
         "Rutas y laboratorios CTF en desarrollo.",
         "Práctica responsable desde WSL.",
@@ -243,7 +238,7 @@
       "title": "HTB Resolution: writeups y launcher",
       "kind": "Seguridad · CTF",
       "category": "sec",
-      "description": "10 retos de Hack The Box documentados paso a paso: análisis, vulnerabilidad, explotación y código. Incluye un launcher en Python que levanta con Docker los retos web y misc para practicarlos en local.",
+      "description": "Repositorio técnico de análisis de vulnerabilidades y evaluación de seguridad en laboratorios autorizados de Hack The Box. Incluye diez writeups y herramientas Python/Docker para reproducir laboratorios seleccionados.",
       "tags": [
         "Python",
         "pwntools",
@@ -263,7 +258,7 @@
       "title": "its_4_s3cr3_t",
       "kind": "Seguridad · Herramienta",
       "category": "sec sw",
-      "description": "Caja de herramientas defensivas en Python que corre 100% en local: cifrado de texto, bóveda SQLite, contraseñas, 2FA, hashes y detección de secretos expuestos.",
+      "description": "Herramienta defensiva para protección de información y automatización de seguridad local. Integra cifrado autenticado, contraseñas, TOTP, hashes y detección de secretos expuestos con Python, SQLite, scrypt y AES-256-GCM.",
       "bullets": [
         "Cifrado con scrypt + AES-256-GCM, sin reinventar la criptografía",
         "Códigos TOTP/2FA y hashes SHA-256, SHA-512 y BLAKE2b",
@@ -307,7 +302,7 @@
       "title": "FireCal Global",
       "kind": "Prototipo · NASA Space Apps 2026",
       "category": "nasa web sw",
-      "description": "Explorador web de actividad de fuego mundial que armoniza datos satelitales MODIS y VIIRS (2001–2025, celdas de 0.25°), con mapa interactivo, calendario de quema por mes, tendencia a 25 años y comparación de la semana actual.",
+      "description": "Prototipo geoespacial que combina datos satelitales MODIS y VIIRS de actividad de fuego (2001–2025) en un mapa interactivo, calendario estacional y análisis de tendencias.",
       "bullets": [
         "Prototipo de práctica frontend elaborado para el reto NASA Space Apps 2026 (inscripción de equipo extemporánea)",
         "Armonización de series temporales de anomalías térmicas MODIS y VIIRS en celdas geoespaciales",
@@ -326,9 +321,6 @@
           "url": "https://github.com/phaletasss-max/nasa-apps-space-challenge-2026"
         }
       ],
-      "image": "photos/sensor_calor.webp",
-      "image_full": "photos/sensor_calor.png",
-      "image_alt": "Captura de la interfaz de FireCal Global mostrando el mapa de calor mundial y el calendario de quema",
       "project_type": "hackathon"
     },
     {
@@ -439,51 +431,33 @@
       "project_type": "business"
     },
     {
-      "id": "crispitex",
-      "title": "Crispitex",
-      "kind": "Web · Cliente",
+      "id": "client-web-1",
+      "title": "Sitio corporativo de cotizaciones",
+      "kind": "Proyecto de cliente · web",
       "category": "web",
-      "description": "Sitio de una fábrica de napa siliconada y almohadas en Arequipa, con cotización al instante y envíos al sur del Perú.",
-      "links": [
-        {
-          "label": "crispitex.pe ↗",
-          "url": "https://crispitex.pe/"
-        }
-      ],
-      "status": "en vivo",
+      "description": "Despliegue web para cliente textil con cotizaciones inmediatas e información logística.",
+      "status": "Desplegado",
       "project_type": "business"
     },
     {
-      "id": "alsimtex",
-      "title": "AlSimTex",
-      "kind": "Web · Cliente",
+      "id": "client-web-2",
+      "title": "Catálogo mayorista responsive",
+      "kind": "Proyecto de cliente · web",
       "category": "web",
-      "description": "Catálogo online de sábanas, edredones, frazadas y protectores, con estructura de precios mayoristas y minoristas.",
+      "description": "Catálogo responsive en Vue con precios mayoristas y minoristas.",
       "tags": [
         "Vue"
       ],
-      "links": [
-        {
-          "label": "alsimtex.com ↗",
-          "url": "https://www.alsimtex.com/"
-        }
-      ],
-      "status": "en vivo",
+      "status": "Desplegado",
       "project_type": "business"
     },
     {
-      "id": "camitex",
-      "title": "Camitex",
-      "kind": "Web · Cliente",
+      "id": "client-web-3",
+      "title": "Tienda en línea",
+      "kind": "Proyecto de cliente · web",
       "category": "web",
-      "description": "Tienda en línea de ropa de cama que atiende al mercado del sur del Perú.",
-      "links": [
-        {
-          "label": "camitex-aqp.vercel.app ↗",
-          "url": "https://camitex-aqp.vercel.app/"
-        }
-      ],
-      "status": "en vivo",
+      "description": "Tienda de ropa de cama desplegada para distribución en el sur del Perú.",
+      "status": "Desplegado",
       "project_type": "business"
     },
     {
@@ -515,7 +489,7 @@
         "badge": "Puesto #20 (4,685 puntos) — Equipo ShadowBytes",
         "score": "4,685",
         "date": "Nov. 2026",
-        "description": "Clasificación en el Top 20 resolviendo desafíos de explotación web, criptografía, análisis forense y escalada de privilegios.",
+        "description": "Competencia por equipos de seguridad web, criptografía, análisis forense y escalada de privilegios; clasificación registrada pendiente de evidencia.",
         "certificate_status": "Certificado en emisión"
       },
       {
@@ -617,7 +591,7 @@
       "hackthebox": {
         "title": "Hack The Box",
         "url": "https://profile.hackthebox.com/profile/019f66e7-2ec7-71af-acae-a471342268cb",
-        "description": "10 retos documentados a fondo con writeups técnicos, análisis y scripts de explotación en el repositorio resolution."
+        "description": "Diez retos documentados con writeups técnicos y análisis de laboratorio en el repositorio Resolution."
       }
     },
     "cisco_courses": {
@@ -659,10 +633,10 @@
       "badges_summary": "Insignias de módulo obtenidas en Cisco Networking Academy (nov. 2025 y oct. 2026): System Safeguards, Threat Analysis y Cybersecurity Administration."
     },
     "ctf_writeups": {
-      "title": "CTF: lo que he roto",
-      "sub": "Una muestra de los retos de Hack The Box que documenté en resolution. Cada uno tiene su writeup con el análisis y el código de explotación.",
+      "title": "Evaluaciones de Seguridad y Writeups CTF",
+      "sub": "Selección de diez retos de Hack The Box documentados en laboratorios autorizados.",
       "repo_url": "https://github.com/phaletasss-max/resolution",
-      "honesty_note": "Resueltos con asistencia de IA (Claude Code). El reversing se hizo solo en estático, sin ejecutar binarios no confiables.",
+      "honesty_note": "Retos resueltos con asistencia de IA (Claude Code). La ingeniería inversa de binarios se realizó exclusivamente mediante análisis estático, sin ejecutar binarios no confiables.",
       "table_headers": {
         "challenge": "Reto",
         "category": "Categoría",
@@ -743,7 +717,7 @@
         "name": "NASA Space Apps 2026",
         "phase": "past",
         "result": "participation",
-        "description": "Prototipos desarrollados para NASA Space Apps 2026.",
+        "description": "Prototipos de práctica desarrollados para NASA Space Apps 2026; inscripción de equipo extemporánea.",
         "url": "https://www.spaceappschallenge.org/"
       }
     ],
@@ -828,10 +802,10 @@
   ],
   "terminal": {
     "whoami_prompt": "$ whoami",
-    "whoami_reply": "manuel · ciberseguridad @ SENATI (4.º ciclo)",
-    "ls_prompt": "$ ls ~/proyectos",
+    "whoami_reply": "manuel · seguridad / infraestructura",
+    "ls_prompt": "$ ls ~/projects",
     "ls_reply": "shadowbytes/  htb-writeups/  esp32-biometrico/\netiquetado-industrial/  intercom/  webs-clientes/  nasa-prototypes/",
     "cat_prompt": "$ cat focus.txt",
-    "cat_reply": "romper → entender → construir → shippear"
+    "cat_reply": "evaluar → asegurar → automatizar → operar"
   }
 }
