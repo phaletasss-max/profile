@@ -31,7 +31,13 @@ try{
     assert.equal(await links.count(),2);
     for(const link of await links.all()){assert.equal(await link.getAttribute('href'),url);assert.equal(await link.isVisible(),true);}
   }
-  assert.equal(await page.locator('a[href="tel:'+contactData.phone.replace(/[^+\d]/g,'')+'"]').count(),1);
+  assert.equal(await page.locator('a[href^="tel:"]').count(),0);
+  assert.equal('phone' in contactData,false);
+  for(const name of ['es.json','en.json','bundle.js']){
+    const response=await page.request.get(base+'/i18n/'+name);
+    assert.equal(response.status(),200);
+    assert.doesNotMatch(await response.text(),/"(?:phone|phone_label|whatsapp)"\s*:/i);
+  }
   assert.equal(await page.locator('a[href*="wa.me"]').count(),0);
   assert.equal(await page.locator('#modal-external-link').getAttribute('href'),null);
   assert.equal((await page.request.get(base+'/assets/img/og-profile.png')).status(),200);

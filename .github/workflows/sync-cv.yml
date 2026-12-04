@@ -40,11 +40,11 @@ jobs:
           s=" ".join(Path("/tmp/cv-"+lang+".txt").read_text().split())
           for required in ["Manuel Vilcazan Mendoza","Cybersecurity Fundamentals Certificate","Hackathon IA PUCP 2026","ShadowBytes","SENATI"]:
               assert required in s, required
-          for forbidden in ["Innovatech", "Crispitex", "AlSimTex", "Camitex", "921 378 349", "938 764 838", "133/136", "133 of 136", "133 de 136", "clasificación registrada pendiente", "ranking pending supporting evidence", "no clasifiqué", "did not qualify", "inscripción de equipo extemporánea", "late team registration", "resultado final pendiente", "final result pending"]:
+          for forbidden in ["Innovatech", "Crispitex", "AlSimTex", "Camitex", "133/136", "133 of 136", "133 de 136", "clasificación registrada pendiente", "ranking pending supporting evidence", "no clasifiqué", "did not qualify", "inscripción de equipo extemporánea", "late team registration", "resultado final pendiente", "final result pending"]:
               assert forbidden.lower() not in s.lower(), forbidden
           contact=json.loads(Path("i18n/contact.json").read_text())
-          phone=re.sub(r"\D", "", contact["phone"])
-          assert phone not in re.sub(r"\D", "", s), "phone present in PDF"
+          assert not any(k in contact for k in ("phone", "phone_label", "whatsapp")), "private contact in public source"
+          assert not re.search(r"(?<!\d)(?:\+?51[ .-]*)?9\d{2}[ .-]*\d{3}[ .-]*\d{3}(?!\d)", s), "possible mobile phone in PDF"
           d=json.loads(Path("i18n/"+lang+".json").read_text())
           for c in d["competencies"]["ctf_competitions"]:
               title=c.get("official_event") or c["name"]

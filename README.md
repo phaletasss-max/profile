@@ -12,6 +12,6 @@ ES/EN are the only published languages. Edit i18n/es.json and i18n/en.json as co
 
 The SEO indexation setting is approved for production. CSP is Report-Only pending browser validation; other security headers are enforced. Git history and archived files are not anonymized by this change; do not treat a public repository as confidential.
 
-Pending: verify new LinkedIn URL before changing i18n/contact.json; confirm secondary WhatsApp before publishing it; external URLs and missing evidence; replace FireCal screenshot with clean evidence; confirm academic expected graduation date. Internship remains current from Nov 2025. No unconfirmed CTF rankings or metrics have been added.
+Pending: verify new LinkedIn URL before changing i18n/contact.json; external URLs and missing evidence; replace FireCal screenshot with clean evidence; confirm academic expected graduation date. Internship ended in November 2026 (owner-confirmed). BlackAlpaca's recorded result is retained at the owner's request, pending official evidence.
 
-Public CVs in `cv/Manuel-Vilcazan-CV-{es,en}.pdf` omit the telephone number. The web contact number remains as previously approved; this is not retroactive redaction of Git history. Update LinkedIn, email, TryHackMe and HTB via `i18n/contact.json` before rebuilding. Review unresolved factual details in `EVIDENCE.md`.
+Public CVs in `cv/Manuel-Vilcazan-CV-{es,en}.pdf` omit the telephone number. The web and active locale sources also omit the telephone number; this is not retroactive redaction of Git history. Update LinkedIn, email, TryHackMe and HTB via `i18n/contact.json` before rebuilding. Review unresolved factual details in `EVIDENCE.md`.

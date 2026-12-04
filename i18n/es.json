@@ -52,9 +52,7 @@
         "name": "Inglés",
         "level": "Intermedio"
       }
-    ],
-    "phone": "+51 938 764 838",
-    "phone_label": "Teléfono / Llamadas"
+    ]
   },
   "ui": {
     "nav": {
@@ -186,9 +184,9 @@
   "experience": [
     {
       "role": "Practicante preprofesional de Ciberseguridad y Sistemas",
-      "company": "Empresa reservada",
+      "company": "Empresa del sector manufacturero (nombre reservado)",
       "location": "Arequipa, Perú",
-      "period": "Nov. 2025 – Actualidad",
+      "period": "Nov. 2025 – Nov. 2026",
       "bullets": [
         "Implementación de monitoreo técnico y análisis de actividad para un sistema de videovigilancia de seis cámaras mediante RTSP, FFmpeg, YOLOv8 y seguimiento lógico sin reconocimiento facial.",
         "Automatización de reconexión de streams y supervisión de procesos; persistencia de eventos en SQLite, rotación de registros y verificación de integridad de respaldos.",
@@ -490,9 +488,10 @@
       {
         "name": "BlackAlpaca CTF (BLKALP) 2026",
         "official_event": "BlackAlpaca CTF (BLKALP) 2026",
-        "badge": "Equipo ShadowBytes · Participación",
+        "badge": "Puesto 20 (4,685 pts) · Equipo ShadowBytes",
         "date": "Nov. 2026",
-        "description": "Competencia por equipos centrada en seguridad web, criptografía, análisis forense digital y escalada de privilegios."
+        "description": "Competencia por equipos centrada en seguridad web, criptografía, análisis forense digital y escalada de privilegios.",
+        "team": "ShadowBytes"
       },
       {
         "id": "kasp-2026",
@@ -513,12 +512,13 @@
         "name": "Hack The Box Cyber Apocalypse CTF 2026: The Salt Crown",
         "official_event": "Hack The Box Cyber Apocalypse CTF 2026: The Salt Crown (Red Team)",
         "team": "AQP-TEAM",
-        "badge": "Equipo AQP-TEAM · Participación",
+        "badge": "Puesto 133 · Equipo AQP-TEAM",
         "date": "24–29 jul. 2026",
-        "description": "Competencia de seguridad ofensiva con AQP-TEAM, centrada en la resolución de retos en laboratorios autorizados.",
+        "description": "Competencia de seguridad ofensiva en laboratorios autorizados.",
         "preview_image": "photos/preview-xxaquelarrexx-redteam.webp",
         "original_file": "photos/Certificate-xxaquelarrexx-redteam.pdf",
-        "is_pdf": true
+        "is_pdf": true,
+        "rank": "Puesto 133"
       },
       {
         "id": "htb-holmes-2026",
@@ -569,10 +569,9 @@
         "team": "Individual",
         "rank": "Puesto 3",
         "badge": "Puesto 3 · 100/100",
-        "score": "100/100 puntos",
         "date": "17–18 oct. 2026",
-        "description": "Auditoría de un planificador de tareas generado por IA y mejora de su confiabilidad en condiciones similares a producción.",
-        "url": "https://hacktheandes.com/",
+        "description": "Auditoría de un planificador de tareas generado por IA y mejora de su confiabilidad en condiciones similares a producción. Evento principal: 100 participantes · 30 horas.",
+        "url": "https://hacktheandes.com/challenges/broken-agent",
         "is_pdf": false
       }
     ],

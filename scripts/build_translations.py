@@ -13,7 +13,9 @@ for entry in config["languages"]:
         identity["links"][key] = contact[key]
     for key in ("tryhackme", "hackthebox"):
         data["competencies"]["platforms"][key]["url"] = contact[key]
-    for key in ("email_user", "email_domain", "phone"):
+    for key in ("email_user", "email_domain"):
         identity[key] = contact[key]
+    for key in ("phone", "phone_label", "whatsapp"):
+        identity.pop(key, None)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 print("Active ES/EN content validated and shared contact synchronized.")

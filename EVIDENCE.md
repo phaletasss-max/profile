@@ -6,7 +6,7 @@ Este documento recopila todos los datos, evidencias y precisiones pendientes de 
 
 ## Datos confirmados
 
-- Prácticas en empresa reservada: noviembre de 2025 – actualidad (confirmado por el titular).
+- Prácticas en empresa manufacturera reservada: noviembre de 2025 – noviembre de 2026 (confirmado por el titular).
 - Proyectos para clientes bajo requerimiento de la empresa: enero – julio de 2026.
 - Formación publicada: SENATI CFP Arequipa, 2025 – 2027 (previsto), 4.º ciclo.
 - BlackAlpaca CTF 2026: puesto #20, 4,685 puntos, ShadowBytes; certificado en emisión.
@@ -61,9 +61,9 @@ Este documento recopila todos los datos, evidencias y precisiones pendientes de 
 - ES/EN activos; traducciones archivadas fuera del sitio público.
 
 ## Revisión de CV y contacto — 4 de diciembre de 2026
-- [PENDIENTE] Confirmar URL nueva de LinkedIn, email, TryHackMe y perfil HTB; el borrador conserva los destinos previamente registrados.
-- [PENDIENTE] Confirmar continuidad de la práctica (último dato del titular: vigente desde noviembre de 2025) y sector publicable sin identificar a la empresa.
-- [PENDIENTE] HTB Cyber Apocalypse: el registro previo consignaba puesto 133, 66,500 puntos y 133/136 retos. No se presupone que sean correctos; se solicita clasificación oficial y número real de retos resueltos (equipo o individual). Las métricas se omiten del borrador público hasta confirmación.
-- [PENDIENTE] BlackAlpaca: el registro previo consignaba puesto 20 y 4,685 puntos del equipo ShadowBytes; se requiere captura o URL oficial de clasificación. Se muestra participación neutral en el borrador.
-- [PENDIENTE] Hack the Andes: se conserva el puesto 3 y 100/100 ya registrados; confirmar si el Top 20 público correspondía a una etapa o clasificación distinta. No se publica una interpretación inventada.
-- Los PDF públicos no incluyen teléfono. La web conserva el teléfono previamente autorizado; los documentos históricos y el historial Git no se eliminan.
+- Contactos confirmados por el titular: LinkedIn actual, correo, TryHackMe y HTB; la URL personalizada de LinkedIn queda [PENDIENTE].
+- Práctica finalizada: Nov. 2025 – Nov. 2026, empresa del sector manufacturero (nombre reservado).
+- HTB Cyber Apocalypse: puesto 133 confirmado por el titular. Se conserva equipo AQP-TEAM y fechas existentes. [PENDIENTE] número de retos, puntuación y clasificación oficial; publicación de un integrante del equipo en LinkedIn no sustituye el ranking oficial: https://pe.linkedin.com/in/adrian-issac
+- BlackAlpaca: el titular solicita mantener puesto 20, 4,685 pts, equipo ShadowBytes, noviembre de 2026, incluso sin enlace. [PENDIENTE] evidencia oficial.
+- Hack the Andes: puesto 3 y 100/100 confirmados por el titular. https://hacktheandes.com/challenges/broken-agent explica que el Top 20 es la tabla pública de postulantes; 100 personas y 30 horas describen el evento general. [PENDIENTE] confirmar nombre de registro del participante del puesto 3, que difiere del nombre completo del CV. Se omite Top 20 del texto visible.
+- Privacidad: teléfono excluido de web, fuentes ES/EN activas, bundle y PDFs públicos. La versión privada del CV queda bajo control del titular. Archivos archivados y commits históricos se conservan, no son confidenciales si el repo es público.
