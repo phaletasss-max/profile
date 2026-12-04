@@ -488,10 +488,11 @@
       {
         "name": "BlackAlpaca CTF (BLKALP) 2026",
         "official_event": "BlackAlpaca CTF (BLKALP) 2026",
-        "badge": "Puesto 20 (4,685 pts) · Equipo ShadowBytes",
-        "date": "Nov. 2026",
+        "badge": "Puesto 20 · 4,685 pts · Equipo ShadowBytes",
+        "date": "12–14 nov. 2026",
         "description": "Competencia por equipos centrada en seguridad web, criptografía, análisis forense digital y escalada de privilegios.",
-        "team": "ShadowBytes"
+        "team": "ShadowBytes",
+        "rank": "Puesto 20"
       },
       {
         "id": "kasp-2026",
@@ -514,7 +515,7 @@
         "team": "AQP-TEAM",
         "badge": "Puesto 133 · Equipo AQP-TEAM",
         "date": "24–29 jul. 2026",
-        "description": "Competencia de seguridad ofensiva en laboratorios autorizados.",
+        "description": "Competencia de seguridad ofensiva en laboratorios autorizados. Resolución de 133 retos junto al equipo AQP-TEAM.",
         "preview_image": "photos/preview-xxaquelarrexx-redteam.webp",
         "original_file": "photos/Certificate-xxaquelarrexx-redteam.pdf",
         "is_pdf": true,

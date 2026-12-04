@@ -42,6 +42,8 @@ jobs:
               assert required in s, required
           for forbidden in ["Innovatech", "Crispitex", "AlSimTex", "Camitex", "133/136", "133 of 136", "133 de 136", "clasificación registrada pendiente", "ranking pending supporting evidence", "no clasifiqué", "did not qualify", "inscripción de equipo extemporánea", "late team registration", "resultado final pendiente", "final result pending"]:
               assert forbidden.lower() not in s.lower(), forbidden
+          for required in (["Puesto 133", "133 retos", "AQP-TEAM", "Puesto 20", "4,685", "ShadowBytes"] if lang=="es" else ["Rank 133", "133 challenges", "AQP-TEAM", "Rank 20", "4,685", "ShadowBytes"]):
+              assert required in s, required
           contact=json.loads(Path("i18n/contact.json").read_text())
           assert not any(k in contact for k in ("phone", "phone_label", "whatsapp")), "private contact in public source"
           assert not re.search(r"(?<!\d)(?:\+?51[ .-]*)?9\d{2}[ .-]*\d{3}[ .-]*\d{3}(?!\d)", s), "possible mobile phone in PDF"
