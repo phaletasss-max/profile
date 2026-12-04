@@ -59,7 +59,7 @@ function renderCvHtml(lang, data) {
 
   // Selected featured projects for CV
   const featuredProjects = data.projects.filter(p =>
-    ['shadowbytes', 'firecal-global', 'base-sandbox', 'htb-resolution', 'its-4-s3cr3-t', 'esp32-biometrico'].includes(p.id)
+    ['shadowbytes', 'htb-resolution', 'its-4-s3cr3-t', 'esp32-biometrico', 'intercomunicadores', 'etiquetado-industrial'].includes(p.id)
   );
 
   const content = `
@@ -70,13 +70,14 @@ function renderCvHtml(lang, data) {
       </div>
       <div class="cv-title">${escapeHtml(data.identity.title)}</div>
       <div class="contact-line">
-        <span>📧 <a href="mailto:${email}">${email}</a></span>
-        <span>${escapeHtml(data.identity.phone_label)}: <a href="tel:+51938764838">${escapeHtml(data.identity.phone)}</a></span>
-        <span>WhatsApp: <a href="https://wa.me/51921378349">${escapeHtml(data.identity.whatsapp)}</a></span>
-        <span>🔗 <a href="${data.identity.links.linkedin}" target="_blank">LinkedIn</a></span>
-        <span>💻 <a href="${data.identity.links.github}" target="_blank">GitHub</a></span>
-        <span>🛡️ <a href="${data.identity.links.tryhackme}" target="_blank">TryHackMe</a></span>
-        <span>🚩 <a href="${data.identity.links.hackthebox}" target="_blank">Hack The Box</a></span>
+        <span><a href="mailto:${email}">${email}</a></span>
+        <span>${escapeHtml(data.identity.phone_label)}: <a href="tel:${escapeHtml(data.identity.phone.replace(/[^+\d]/g, ''))}">${escapeHtml(data.identity.phone)}</a></span>
+
+        <span><a href="${escapeHtml(data.identity.links.linkedin)}" target="_blank">LinkedIn</a></span>
+        <span><a href="${data.identity.links.github}" target="_blank">GitHub</a></span>
+        <span><a href="${data.identity.links.tryhackme}" target="_blank">TryHackMe</a></span>
+        <span><a href="${data.identity.links.hackthebox}" target="_blank">Hack The Box</a></span>
+        <span><a href="https://profile-mm.vercel.app/">profile-mm.vercel.app</a></span>
         <span style="color: #0d9488;">· ${escapeHtml(data.identity.availability)}</span>
       </div>
     </header>
@@ -219,6 +220,7 @@ function renderCvHtml(lang, data) {
 async function buildCvForLang(lang) {
   const langFile = path.join(i18nDir, `${lang}.json`);
   if (!fs.existsSync(langFile)) throw new Error(`Language file not found: ${langFile}`);
+  if (!allLangs.includes(lang)) throw new Error('Inactive CV language: ' + lang);
   const data = JSON.parse(fs.readFileSync(langFile, 'utf-8'));
   const renderedHtml = renderCvHtml(lang, data);
   const tempHtmlPath = path.join(cvDir, `temp-${lang}.html`);

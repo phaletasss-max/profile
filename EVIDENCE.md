@@ -6,8 +6,8 @@ Este documento recopila todos los datos, evidencias y precisiones pendientes de 
 
 ## Datos confirmados
 
-- Innovatech: noviembre de 2025 – actualidad.
-- Proyectos para clientes bajo requerimiento de Innovatech: enero – julio de 2026.
+- Prácticas en empresa reservada: noviembre de 2025 – actualidad (confirmado por el titular).
+- Proyectos para clientes bajo requerimiento de la empresa: enero – julio de 2026.
 - Formación publicada: SENATI CFP Arequipa, 2025 – 2027 (previsto), 4.º ciclo.
 - BlackAlpaca CTF 2026: puesto #20, 4,685 puntos, ShadowBytes; certificado en emisión.
 
@@ -53,3 +53,9 @@ Este documento recopila todos los datos, evidencias y precisiones pendientes de 
   - Los archivos `pt.json`, `fr.json`, `de.json`, `it.json`, `zh.json`, `ja.json`, `ko.json`, `ru.json` tienen `"_meta": { "machine_translated": true, "reviewed": false }`.
   - Todos los términos técnicos (*CTF, pwn, reversing, SSRF, SQLi, SENATI, Hack The Box, TryHackMe, PortSwigger, etc.*) se conservaron intactos en inglés o en su denominación técnica universal.
   - Acción recomendada: Cuando un hablante nativo revise un idioma, cambiar `"reviewed": true` en su respectivo JSON.
+
+## Publicación prepostulación
+- Los nombres de empresa/cliente, sus enlaces identificativos y el segundo WhatsApp se excluyen del contenido activo. Los archivos históricos se conservan; el repositorio y su historial no constituyen un entorno confidencial.
+- Red Hat, evidencias de ranking BlackAlpaca y fecha prevista de graduación: [PENDIENTE].
+- LinkedIn personalizado: [PENDIENTE]; se mantiene la URL anterior.
+- ES/EN activos; traducciones archivadas fuera del sitio público.

@@ -1,37 +1,15 @@
-# Portafolio — Manuel Vilcazan Mendoza
+# Professional portfolio and CV
 
-Estudiante de Ingeniería en Ciberseguridad (4.º ciclo, SENATI). Juego CTFs y también construyo
-plataformas, hardware y software que está en producción.
+ES/EN are the only published languages. Edit i18n/es.json and i18n/en.json as complete editorial sources; shared contact details are in i18n/contact.json. Archived locales, prior PDFs and evidence are retained in Git but excluded from the public dist output. No employer/client names or secondary WhatsApp in active public content.
 
-Es un sitio estático de un solo archivo (`index.html`) sin build step, así que Vercel lo despliega tal cual.
+## Review workflow
+1. Create a review branch; do not push directly to main.
+2. Install with npm ci and npx playwright install chromium.
+3. Run npm run build:cv (generates both PDFs, social PNG and release manifest).
+4. Run npm run build (fails if the CV/source hashes are stale; stages only approved files in dist).
+5. Run node scripts/test-axon.mjs.
+6. Commit generated files with source changes and review PR. On audit/pre-postulacion, Prepare reviewed CV release performs these steps and commits only to that review branch. Production merges require explicit approval.
 
-## Contenido
+The SEO indexation setting is approved for production. CSP is Report-Only pending browser validation; other security headers are enforced. Git history and archived files are not anonymized by this change; do not treat a public repository as confidential.
 
-- **Ciberseguridad y comunidad:** [Shadowbyt3s](https://shadowbyt3s.vercel.app/) (plataforma de retos CTF), CTFs de Hack The Box en equipo, paths de TryHackMe, Hack the Andes Black Box #01 (49.20% de réplica exacta)
-- **Hardware e IoT:** sistema biométrico con ESP32-S3 (N16R8) y AS608 con enclosure impreso en 3D, y red de intercomunicadores ESP32 entre oficina y taller
-- **Software empresarial:** sistema de impresión y etiquetado para Godex GE305 y Zebra, con QR y códigos de barras
-- **Web en producción:** [crispitex.pe](https://crispitex.pe/), [alsimtex.com](https://www.alsimtex.com/), [camitex-aqp.vercel.app](https://camitex-aqp.vercel.app/)
-
-## Local
-
-Abre `index.html` en el navegador.
-
-## Actualizar contenido y CV
-
-La base está en `i18n/es.json`; `scripts/build_translations.py` contiene las traducciones generales y `i18n/content-updates.json` los datos de contacto, disponibilidad, fechas y nuevos logros por idioma. Los JSON por idioma y `i18n/bundle.js` se regeneran con:
-
-```bash
-npm ci
-npm run build:translations
-npm run build:cv
-```
-
-El generador usa Playwright con Edge, Chrome o Chromium y la plantilla `cv-template.html`. Exporta los diez PDF a `cv/Manuel-Vilcazan-CV-<idioma>.pdf`, que es la ruta pública de descarga de este sitio. Las notas de evidencias se mantienen en `EVIDENCE.md`.
-
-## Actualizar participaciones y credenciales
-
-Editar `i18n/portfolio-updates.json` para los tipos de proyecto, eventos actuales/pasados, certificaciones profesionales y estado de ShadowBytes. Mantener los diez idiomas y usar `npm run build:translations` para regenerar JSON y bundle. Para resultados finales, actualizar fase y resultado solo cuando se confirmen; añadir evidencia pública o enlace oficial. No publicar reportes de examen con identificadores personales sin necesidad. Regenerar los CV con `npm run build:cv` cuando corresponda.
-
-### Sincronización automática de CV
-
-Cada cambio de contenido en `i18n/`, plantilla o generador de CV en `main` activa **Synchronize CV PDFs**. Genera los diez PDF desde los JSON publicados, comprueba su contenido y publica los archivos actualizados en `main`. No editar manualmente los PDF. La integración Git de Vercel debe desplegar el commit de sincronización; comprobar su estado tras cada actualización. El flujo también puede ejecutarse manualmente desde GitHub Actions.
+Pending: verify new LinkedIn URL before changing i18n/contact.json; confirm secondary WhatsApp before publishing it; external URLs and missing evidence; replace FireCal screenshot with clean evidence; confirm academic expected graduation date. Internship remains current from Nov 2025. No unconfirmed CTF rankings or metrics have been added.
