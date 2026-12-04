@@ -2,15 +2,15 @@
   "sources": {
     "i18n/config.json": "4305a8357dec27cf5d9651a9311deb5a0d2fb388514805656b03b2acf7adfcc0",
     "i18n/contact.json": "1b2f59d6fb9521b44aff1b3e40a28660448567d2d39648d457a25f9cb3c2894c",
-    "i18n/es.json": "a0db974581003d1a8a97af224b1a1590eab52b4df74a90f0e962d482c6b9c72b",
-    "i18n/en.json": "2ba420d13f357e9ad61957b69ac1b798129cf734aadecbf2d4d3a8b73ba617da",
+    "i18n/es.json": "17c308da8b30392436a3e7a2d85a8b70080c4996be22f5ee3f30381d73b7bcb1",
+    "i18n/en.json": "74f2da7b65495f099bc002d134b6c1629d89e63adc65a16623a979377c43b9f6",
     "cv-template.html": "a3c2f065c0725dc3878ca0fee545b390961002c72aab7b4efc046239a440bc9f",
     "scripts/build-cv.mjs": "9144c427d4deb2a1a82c1ccd43c54a7b194f147548400eac063e13960842d886",
     "assets/img/og-profile.svg": "c1ee182d6c72acd1347e51fd79886e83a287c3c788fe72c1ac6d9248bed737a6"
   },
   "outputs": {
-    "cv/Manuel-Vilcazan-CV-es.pdf": "c6c436f67e0204eb8796abe25ca947128cb28886116fb7863f6acd4e61c5a536",
-    "cv/Manuel-Vilcazan-CV-en.pdf": "a548101caf9b4ce06acd9fda0c00d572da4aac573b73e0b8ff00aa7bcb824caa",
+    "cv/Manuel-Vilcazan-CV-es.pdf": "df41ee9f1cd03176d3ccc982d4b82ae1e5474ff1b97329f4e5496e94022f501f",
+    "cv/Manuel-Vilcazan-CV-en.pdf": "4e1eb7ca011ed77546539ecc297cc49ec31c9b03d73b84c7bf14539ec25364a2",
     "assets/img/og-profile.png": "94262c9a7b2f75cecf5e950d57ee1bb083632747658a2f34ea3e937d72d253a4"
   }
 }
