@@ -98,7 +98,9 @@
     }
 
     document.querySelectorAll('[data-contact-link]').forEach(function(a) {
-      var url = safeUrl(data.identity.links[a.dataset.contactLink]);
+      var key = a.dataset.contactLink;
+      var email = String(data.identity.email_user || '') + '@' + String(data.identity.email_domain || '');
+      var url = key === 'email' ? (/^[^\s@<>?#]+@[^\s@<>?#]+\.[^\s@<>?#]+$/.test(email) ? 'mailto:' + email : '') : safeUrl(data.identity.links[key]);
       a.hidden = !url;
       if (url) a.href = url; else a.removeAttribute('href');
     });
@@ -366,10 +368,8 @@
       var u = data.identity.email_user;
       var d = data.identity.email_domain;
       var fullEmail = u + '@' + d;
-      var phone = String(data.identity.phone || '').replace(/[^+\d]/g, '');
       emailMount.innerHTML = '<a href="mailto:' + esc(fullEmail) + '" id="email-link">' + esc(fullEmail) + '</a>' +
-        '<button class="copy-btn mono" id="copy-email-btn" type="button">' + esc(data.ui.actions.copy_email) + '</button>' +
-        '<span>' + esc(data.identity.phone_label) + ': <a href="tel:' + esc(phone) + '">' + esc(data.identity.phone) + '</a></span>';
+        '<button class="copy-btn mono" id="copy-email-btn" type="button">' + esc(data.ui.actions.copy_email) + '</button>';
       var copyBtn = document.getElementById('copy-email-btn');
       if (copyBtn) {
         copyBtn.addEventListener('click', function () {

@@ -31,7 +31,11 @@ if(process.argv.includes('--stage')){
   fs.mkdirSync(dist,{recursive:true});
   const allowed=new Set(['index.html','assets/css/base.css','assets/css/axon.css','assets/js/portfolio.js','assets/js/particles.js','assets/img/particle-fallback.svg','assets/img/og-profile.png','i18n/config.json','i18n/bundle.js',...langs.map(l=>'i18n/'+l+'.json'),...outputs.slice(0,-1)]);
   function scan(v){if(Array.isArray(v))v.forEach(scan);else if(v&&typeof v==='object')Object.values(v).forEach(scan);else if(typeof v==='string'&&v.startsWith('photos/')){if(v.includes('..')||!/\.(png|webp|jpg|jpeg|pdf)$/i.test(v))throw Error('Invalid evidence path');allowed.add(v);}}
-  for(const lang of langs)scan(JSON.parse(read('i18n/'+lang+'.json')));
+  for(const lang of langs){
+    const d=JSON.parse(read('i18n/'+lang+'.json'));
+    for(const key of ['phone','phone_label','whatsapp']) if(key in d.identity) throw Error('Private contact in public locale: '+key);
+    scan(d);
+  }
   function existing(dir){return fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?existing(path.join(dir,e.name)):[path.join(dir,e.name)]):[];}
   // Fail rather than delete any existing files not on the publication allowlist.
   for(const f of existing(dist)){if(!allowed.has(path.relative(dist,f).split(path.sep).join('/')))throw Error('Unexpected file in generated dist; use a fresh build directory');}

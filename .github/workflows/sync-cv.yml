@@ -1,7 +1,7 @@
 name: Prepare reviewed CV release
 on:
   push:
-    branches: [audit/pre-postulacion]
+    branches: [audit/cv-contact-review]
     paths:
       - 'i18n/**'
       - 'cv-template.html'
@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   regenerate:
-    if: github.ref == 'refs/heads/audit/pre-postulacion'
+    if: github.ref == 'refs/heads/audit/cv-contact-review'
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -34,25 +34,36 @@ jobs:
             pdfinfo "$pdf"
             pdftotext "$pdf" "/tmp/cv-${lang}.txt"
             python3 - "$lang" <<'PY'
-          import sys
+          import sys, json, re
           from pathlib import Path
           lang=sys.argv[1]
           s=" ".join(Path("/tmp/cv-"+lang+".txt").read_text().split())
           for required in ["Manuel Vilcazan Mendoza","Cybersecurity Fundamentals Certificate","Hackathon IA PUCP 2026","ShadowBytes","SENATI"]:
               assert required in s, required
-          for forbidden in ["Innovatech", "Crispitex", "AlSimTex", "Camitex", "921 378 349"]:
+          for forbidden in ["Innovatech", "Crispitex", "AlSimTex", "Camitex", "133/136", "133 of 136", "133 de 136", "clasificación registrada pendiente", "ranking pending supporting evidence", "no clasifiqué", "did not qualify", "inscripción de equipo extemporánea", "late team registration", "resultado final pendiente", "final result pending"]:
               assert forbidden.lower() not in s.lower(), forbidden
+          for required in (["Puesto 133", "133 retos", "AQP-TEAM", "Puesto 20", "4,685", "ShadowBytes"] if lang=="es" else ["Rank 133", "133 challenges", "AQP-TEAM", "Rank 20", "4,685", "ShadowBytes"]):
+              assert required in s, required
+          contact=json.loads(Path("i18n/contact.json").read_text())
+          assert not any(k in contact for k in ("phone", "phone_label", "whatsapp")), "private contact in public source"
+          assert not re.search(r"(?<!\d)(?:\+?51[ .-]*)?9\d{2}[ .-]*\d{3}[ .-]*\d{3}(?!\d)", s), "possible mobile phone in PDF"
+          d=json.loads(Path("i18n/"+lang+".json").read_text())
+          for c in d["competencies"]["ctf_competitions"]:
+              title=c.get("official_event") or c["name"]
+              assert title in s, title
+              assert c["name"]+": "+title not in s, "duplicate title"
           PY
+            if pdfinfo -url "$pdf" | grep -qi 'tel:'; then echo "Telephone hyperlink in public CV"; exit 1; fi
           done
       - run: npm run build
       - run: node scripts/test-axon.mjs
       - name: Commit generated artifacts to the review branch only
         run: |
           set -euo pipefail
-          test "$GITHUB_REF" = refs/heads/audit/pre-postulacion
+          test "$GITHUB_REF" = refs/heads/audit/cv-contact-review
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add i18n/es.json i18n/en.json i18n/bundle.js cv/Manuel-Vilcazan-CV-es.pdf cv/Manuel-Vilcazan-CV-en.pdf cv/release-manifest.json assets/img/og-profile.png
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "chore(cv): regenerate approved ES/EN resumes and social preview"
-          git push origin HEAD:refs/heads/audit/pre-postulacion
+          git push origin HEAD:refs/heads/audit/cv-contact-review
