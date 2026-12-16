@@ -31,15 +31,24 @@ function replaceElement(html, attr, value, inner) {
 const byId = (html, id, inner) => replaceElement(html, 'id', id, inner);
 const byAttr = (html, attr, value, inner) => replaceElement(html, attr, value, inner);
 
-function render(data, lang) {
+function render(data, lang, publicPath) {
   let html = fs.readFileSync(path.join(root, 'index.html'), 'utf8');
   const ui = data.ui;
   const portfolio = ui.portfolio;
   const email = data.identity.email_user + '@' + data.identity.email_domain;
   html = html.replace(/<html([^>]*)lang="[^"]*"/i, '<html$1lang="' + lang + '"');
   html = html.replace(/<option value="(es|en)">/g, (tag, code) => '<option value="' + code + '"' + (code === lang ? ' selected' : '') + '>');
+  const canonicalUrl = origin + publicPath;
+  const ogTitle = data.meta.og_title || data.meta.title;
+  const ogDescription = data.meta.description;
   html = html.replace(/<title>[^<]*<\/title>/i, '<title>' + esc(data.meta.title) + '</title>');
   html = html.replace(/(<meta name="description" content=")[^"]*(")/i, '$1' + esc(data.meta.description) + '$2');
+  html = html.replace(/(<meta property="og:title" content=")[^"]*(")/i, '$1' + esc(ogTitle) + '$2');
+  html = html.replace(/(<meta property="og:description" content=")[^"]*(")/i, '$1' + esc(ogDescription) + '$2');
+  html = html.replace(/(<meta property="og:url" content=")[^"]*(")/i, '$1' + esc(canonicalUrl) + '$2');
+  html = html.replace(/(<meta name="twitter:title" content=")[^"]*(")/i, '$1' + esc(ogTitle) + '$2');
+  html = html.replace(/(<meta name="twitter:description" content=")[^"]*(")/i, '$1' + esc(ogDescription) + '$2');
+  html = html.replace(/(<link rel="canonical" href=")[^"]*(")/i, '$1' + esc(canonicalUrl) + '$2');
 
   const i18nMatches = [...html.matchAll(/<([a-z][\w:-]*)\b([^>]*\bdata-i18n="([^"]+)"[^>]*)>/gi)];
   for (const match of i18nMatches) {
@@ -95,8 +104,8 @@ function render(data, lang) {
     return tag.replace(/\s+hidden(?=[\s>])/, '').replace(/\s+href="[^"]*"/, '').replace(/>$/, ' href="' + esc(href) + '">');
   });
   const skills = [...new Set((data.stack || []).flatMap(group => group.tags || []))];
-  const person = {'@context':'https://schema.org','@type':'Person',name:data.identity.name,jobTitle:data.identity.title,address:{'@type':'PostalAddress',addressLocality:'Arequipa',addressCountry:'PE'},url:origin + (lang === 'es' ? '/es/' : '/en/'),sameAs:[data.identity.links.github].filter(Boolean),subjectOf:origin + '/cv/Manuel-Vilcazan-CV-' + lang + '.pdf',knowsAbout:skills};
-  const alternate = '<link rel="alternate" hreflang="es" href="' + origin + '/es/"><link rel="alternate" hreflang="en" href="' + origin + '/en/"><link rel="canonical" href="' + origin + (lang === 'es' ? '/es/' : '/en/') + '"><base href="/">';
+  const person = {'@context':'https://schema.org','@type':'Person',name:data.identity.name,jobTitle:data.identity.title,address:{'@type':'PostalAddress',addressLocality:'Arequipa',addressCountry:'PE'},url:canonicalUrl,sameAs:[data.identity.links.github].filter(Boolean),subjectOf:origin + '/cv/Manuel-Vilcazan-CV-' + lang + '.pdf',knowsAbout:skills};
+  const alternate = '<link rel="alternate" hreflang="es" href="' + origin + '/es/"><link rel="alternate" hreflang="en" href="' + origin + '/en/"><link rel="alternate" hreflang="x-default" href="' + origin + '/"><base href="/">';
   html = html.replace('</head>', alternate + '<script type="application/ld+json">' + JSON.stringify(person).replace(/</g, '\\u003c') + '</script></head>');
   return '<!doctype html>\n' + html;
 }
@@ -104,7 +113,7 @@ function render(data, lang) {
 fs.mkdirSync(dist, { recursive: true });
 for (const lang of langs) {
   const data = json(lang);
-  const output = render(data, lang);
+  const output = render(data, lang, '/' + lang + '/');
   const requiredText = [
     data.identity.name, data.identity.title, data.identity.summary, data.identity.location,
     data.identity.email_user + '@' + data.identity.email_domain,
@@ -136,7 +145,10 @@ for (const lang of langs) {
   }
   fs.mkdirSync(path.join(dist, lang), { recursive: true });
   fs.writeFileSync(path.join(dist, lang, 'index.html'), output);
-  if (lang === 'es') fs.writeFileSync(path.join(dist, 'index.html'), output);
+  if (lang === 'es') {
+    const rootOutput = render(data, lang, '/');
+    fs.writeFileSync(path.join(dist, 'index.html'), rootOutput);
+  }
   console.log('Pre-rendered ' + lang + ': HTML generated from translation source.');
 }
 const sitemap = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
