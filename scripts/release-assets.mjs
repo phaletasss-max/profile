@@ -29,7 +29,7 @@ if(process.argv.includes('--stage')){
   const dist=path.join(root,'dist');
   // Dist is a dedicated generated output folder, never modify tracked originals.
   fs.mkdirSync(dist,{recursive:true});
-  const allowed=new Set(['index.html','assets/css/base.css','assets/css/axon.css','assets/js/portfolio.js','assets/js/particles.js','assets/img/particle-fallback.svg','assets/img/og-profile.png','i18n/config.json','i18n/bundle.js',...langs.map(l=>'i18n/'+l+'.json'),...outputs.slice(0,-1)]);
+  const allowed=new Set(['index.html','es/index.html','en/index.html','sitemap.xml','assets/css/base.css','assets/css/axon.css','assets/js/portfolio.js','assets/js/particles.js','assets/img/particle-fallback.svg','assets/img/og-profile.png','i18n/config.json','i18n/bundle.js',...langs.map(l=>'i18n/'+l+'.json'),...outputs.slice(0,-1)]);
   function scan(v){if(Array.isArray(v))v.forEach(scan);else if(v&&typeof v==='object')Object.values(v).forEach(scan);else if(typeof v==='string'&&v.startsWith('photos/')){if(v.includes('..')||!/\.(png|webp|jpg|jpeg|pdf)$/i.test(v))throw Error('Invalid evidence path');allowed.add(v);}}
   for(const lang of langs){
     const d=JSON.parse(read('i18n/'+lang+'.json'));
