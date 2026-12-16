@@ -11,7 +11,9 @@ if (langs.join(',')!=='es,en') throw Error('Expected approved ES/EN languages');
 const sources=['i18n/config.json','i18n/contact.json',...langs.map(l=>'i18n/'+l+'.json'),'cv-template.html','scripts/build-cv.mjs','assets/img/og-profile.svg'];
 const outputs=[...langs.map(l=>'cv/Manuel-Vilcazan-CV-'+l+'.pdf'),'assets/img/og-profile.png'];
 const manifest='cv/release-manifest.json';
-function stamp(){return {sources:Object.fromEntries(sources.map(p=>[p,hash(p)])),outputs:Object.fromEntries(outputs.map(p=>[p,hash(p)]))};}
+const featuredProjectIds=['shadowbytes','htb-resolution','its-4-s3cr3-t','esp32-biometrico','intercomunicadores','etiquetado-industrial'];
+function cvDataHashes(){return Object.fromEntries(langs.map(lang=>{const d=JSON.parse(read('i18n/'+lang+'.json'));const projection={identity:d.identity,education:d.education,experience:d.experience,projects:d.projects.filter(p=>featuredProjectIds.includes(p.id)),competencies:d.competencies,stack:d.stack,portfolioUI:d.ui?.portfolio};return [lang,createHash('sha256').update(JSON.stringify(projection)).digest('hex')];}));}
+function stamp(){return {sources:Object.fromEntries(sources.map(p=>[p,hash(p)])),outputs:Object.fromEntries(outputs.map(p=>[p,hash(p)])),cvData:cvDataHashes()};}
 function check(){
   const expected=JSON.parse(read(manifest));
   if(JSON.stringify(expected)!==JSON.stringify(stamp()))throw Error('CV/social image stale: run npm run build:cv on the review branch and commit generated assets.');
