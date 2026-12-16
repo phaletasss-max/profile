@@ -481,6 +481,47 @@
         }
       ],
       "project_type": "hackathon"
+    },
+    {
+      "id": "vc-telecomunicaciones",
+      "title": "V&C Telecomunicaciones",
+      "kind": "Proyecto personal · web",
+      "category": "web",
+      "description": "Sitio web corporativo para V&C Telecomunicaciones, empresa de fibra óptica y enlaces inalámbricos en Arequipa. Presenta servicios, proceso de trabajo, galería de campo y un formulario de contacto que envía la consulta directo por WhatsApp.",
+      "tags": [
+        "HTML",
+        "CSS",
+        "JavaScript",
+        "WhatsApp",
+        "Vercel"
+      ],
+      "links": [
+        {
+          "label": "Ver proyecto ↗",
+          "url": "https://v-ctelecomunicaciones.vercel.app/VCComunicaciones.html"
+        }
+      ],
+      "project_type": "personal"
+    },
+    {
+      "id": "sefting-web",
+      "title": "Sefting",
+      "kind": "Proyecto personal · web",
+      "category": "web",
+      "description": "Sitio web público de SEFTING E.I.R.L., taller automotriz de Huancayo. Incluye catálogo de servicios, ubicación y un cotizador 3D interactivo donde el cliente marca sobre el auto lo que necesita y envía el pedido por WhatsApp.",
+      "tags": [
+        "Web",
+        "3D",
+        "WhatsApp",
+        "Vercel"
+      ],
+      "links": [
+        {
+          "label": "Ver proyecto ↗",
+          "url": "https://sefting-web.vercel.app"
+        }
+      ],
+      "project_type": "personal"
     }
   ],
   "competencies": {
