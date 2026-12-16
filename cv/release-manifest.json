@@ -12,5 +12,9 @@
     "cv/Manuel-Vilcazan-CV-es.pdf": "df41ee9f1cd03176d3ccc982d4b82ae1e5474ff1b97329f4e5496e94022f501f",
     "cv/Manuel-Vilcazan-CV-en.pdf": "4e1eb7ca011ed77546539ecc297cc49ec31c9b03d73b84c7bf14539ec25364a2",
     "assets/img/og-profile.png": "94262c9a7b2f75cecf5e950d57ee1bb083632747658a2f34ea3e937d72d253a4"
+  },
+  "cvData": {
+    "es": "8bb5b547b6f6b5863b7099b469e054f642bfe7f090299e9ad7fdd1e290deddb8",
+    "en": "530fefc8426e02aaec5d4220aa78643bdcfe5a507100ca537e783aa6e31a6de9"
   }
 }
