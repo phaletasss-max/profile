@@ -48,9 +48,9 @@ function render(data, lang) {
     let content = esc(val);
     if (key === 'identity.summary') {
       content = content.replace(/\b(build|construyo)\b/i, '<strong>$1</strong>');
-      html = html.replace(new RegExp('(<[^>]*\\\\bdata-i18n="' + key + '"[^>]*>)[\\\\s\\\\S]*?(</[^>]+>)', 'g'), '$1' + content + '$2');
+      html = html.replace(new RegExp('(<[^>]*data-i18n="' + key + '"[^>]*>)[\\s\\S]*?(</[^>]+>)', 'g'), '$1' + content + '$2');
     } else {
-      html = html.replace(new RegExp('(<[^>]*\\\\bdata-i18n="' + key + '"[^>]*>)[\\\\s\\\\S]*?(</[^>]+>)', 'g'), '$1' + content + '$2');
+      html = html.replace(new RegExp('(<[^>]*data-i18n="' + key + '"[^>]*>)[\\s\\S]*?(</[^>]+>)', 'g'), '$1' + content + '$2');
     }
   }
 
