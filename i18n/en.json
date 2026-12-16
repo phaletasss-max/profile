@@ -489,6 +489,8 @@
       "category": "web",
       "description": "Corporate website for V&C Telecomunicaciones, a fiber optic and wireless links company in Arequipa. It presents services, work process, a field gallery and a contact form that sends the inquiry straight to WhatsApp.",
       "tags": [
+        "Web",
+        "Corporate landing page",
         "HTML",
         "CSS",
         "JavaScript",
