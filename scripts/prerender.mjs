@@ -37,6 +37,7 @@ function render(data, lang) {
   const portfolio = ui.portfolio;
   const email = data.identity.email_user + '@' + data.identity.email_domain;
   html = html.replace(/<html([^>]*)lang="[^"]*"/i, '<html$1lang="' + lang + '"');
+  html = html.replace(/<option value="(es|en)">/g, (tag, code) => '<option value="' + code + '"' + (code === lang ? ' selected' : '') + '>');
   html = html.replace(/<title>[^<]*<\/title>/i, '<title>' + esc(data.meta.title) + '</title>');
   html = html.replace(/(<meta name="description" content=")[^"]*(")/i, '$1' + esc(data.meta.description) + '$2');
 
