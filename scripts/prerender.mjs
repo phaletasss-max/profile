@@ -107,13 +107,21 @@ function render(data, lang, publicPath) {
   const person = {'@context':'https://schema.org','@type':'Person',name:data.identity.name,jobTitle:data.identity.title,address:{'@type':'PostalAddress',addressLocality:'Arequipa',addressCountry:'PE'},url:canonicalUrl,sameAs:[data.identity.links.github].filter(Boolean),subjectOf:origin + '/cv/Manuel-Vilcazan-CV-' + lang + '.pdf',knowsAbout:skills};
   const alternate = '<link rel="alternate" hreflang="es" href="' + origin + '/es/"><link rel="alternate" hreflang="en" href="' + origin + '/en/"><link rel="alternate" hreflang="x-default" href="' + origin + '/"><base href="/">';
   html = html.replace('</head>', alternate + '<script type="application/ld+json">' + JSON.stringify(person).replace(/</g, '\\u003c') + '</script></head>');
-  return '<!doctype html>\n' + html;
+  return html.startsWith('<!doctype html>') ? html : '<!doctype html>\n' + html;
 }
 
 fs.mkdirSync(dist, { recursive: true });
 for (const lang of langs) {
   const data = json(lang);
   const output = render(data, lang, '/' + lang + '/');
+  const expectedUrl = origin + '/' + lang + '/';
+  if (!output.includes('<link rel="canonical" href="' + expectedUrl + '">') ||
+      !output.includes('<meta property="og:url" content="' + expectedUrl + '">') ||
+      !output.includes('<meta property="og:description" content="' + esc(data.meta.description) + '">') ||
+      (output.match(/rel="canonical"/g) || []).length !== 1 ||
+      (output.match(/property="og:url"/g) || []).length !== 1) {
+    throw new Error('SEO metadata validation failed for ' + lang);
+  }
   const requiredText = [
     data.identity.name, data.identity.title, data.identity.summary, data.identity.location,
     data.identity.email_user + '@' + data.identity.email_domain,
@@ -147,6 +155,14 @@ for (const lang of langs) {
   fs.writeFileSync(path.join(dist, lang, 'index.html'), output);
   if (lang === 'es') {
     const rootOutput = render(data, lang, '/');
+    const rootUrl = origin + '/';
+    if (!rootOutput.includes('<link rel="canonical" href="' + rootUrl + '">') ||
+        !rootOutput.includes('<meta property="og:url" content="' + rootUrl + '">') ||
+        !rootOutput.includes('<meta property="og:description" content="' + esc(data.meta.description) + '">') ||
+        (rootOutput.match(/rel="canonical"/g) || []).length !== 1 ||
+        (rootOutput.match(/property="og:url"/g) || []).length !== 1) {
+      throw new Error('SEO metadata validation failed for root Spanish page');
+    }
     fs.writeFileSync(path.join(dist, 'index.html'), rootOutput);
   }
   console.log('Pre-rendered ' + lang + ': HTML generated from translation source.');
