@@ -39,6 +39,7 @@ if(process.argv.includes('--stage')){
   function existing(dir){return fs.existsSync(dir)?fs.readdirSync(dir,{withFileTypes:true}).flatMap(e=>e.isDirectory()?existing(path.join(dir,e.name)):[path.join(dir,e.name)]):[];}
   // Fail rather than delete any existing files not on the publication allowlist.
   for(const f of existing(dist)){if(!allowed.has(path.relative(dist,f).split(path.sep).join('/')))throw Error('Unexpected file in generated dist; use a fresh build directory');}
-  for(const p of allowed){const target=path.join(dist,p);fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(root,p),target);}
+  const prerendered=new Set(['index.html','es/index.html','en/index.html','sitemap.xml']);
+  for(const p of allowed){const target=path.join(dist,p);if(prerendered.has(p)&&fs.existsSync(target))continue;fs.mkdirSync(path.dirname(target),{recursive:true});fs.copyFileSync(path.join(root,p),target);}
   console.log('PASS: verified CV hashes, social image and '+allowed.size+' approved public assets.');
 }
