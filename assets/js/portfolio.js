@@ -40,6 +40,10 @@
       return qLang;
     }
 
+    // Static language routes take precedence over saved browser preference.
+    var routeLang = location.pathname.split('/').filter(Boolean)[0];
+    if (routeLang === 'es' || routeLang === 'en') return routeLang;
+
     // localStorage
     try {
       var stored = localStorage.getItem('profile_pref_lang');
@@ -235,7 +239,7 @@
             if (l.status_only) {
               return '<span class="status">' + esc(l.label) + '</span>';
             }
-            return '<a href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener">' + esc(l.label) + '</a>';
+            return '<a href="' + esc(safeUrl(l.url)) + '" target="_blank" rel="noopener noreferrer">' + esc(l.label) + '</a>';
           }).join('') + (p.status ? '<span class="status' + (p.id === 'shadowbytes' ? ' status-development' : '') + '">' + esc(p.status) + '</span>' : '') + '</div>';
         } else if (p.status) {
           linksHtml = '<div class="links"><span class="status">' + esc(p.status) + '</span></div>';
