@@ -489,6 +489,8 @@
       "category": "web",
       "description": "Sitio web corporativo para V&C Telecomunicaciones, empresa de fibra óptica y enlaces inalámbricos en Arequipa. Presenta servicios, proceso de trabajo, galería de campo y un formulario de contacto que envía la consulta directo por WhatsApp.",
       "tags": [
+        "Web",
+        "Landing corporativa",
         "HTML",
         "CSS",
         "JavaScript",
