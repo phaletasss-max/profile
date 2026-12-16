@@ -104,9 +104,25 @@ fs.mkdirSync(dist, { recursive: true });
 for (const lang of langs) {
   const data = json(lang);
   const output = render(data, lang);
-  const requiredText = [...data.projects.map(item => item.title), ...data.education.map(item => item.institution),
-    ...data.experience.map(item => item.company), ...data.competencies.ctf_writeups.items.map(item => item.name),
-    ...data.stack.flatMap(group => [group.category, ...group.tags])];
+  const requiredText = [
+    data.identity.name, data.identity.title, data.identity.summary, data.identity.location,
+    data.identity.email_user + '@' + data.identity.email_domain,
+    ...(data.identity.stats || []).flatMap(item => [item.value, item.label]),
+    ...(data.about_pillars || []).flatMap(item => [item.title, item.text]),
+    ...data.education.flatMap(item => [item.institution, item.degree, item.period, item.status, item.details].filter(Boolean)),
+    ...data.experience.flatMap(item => [item.company, item.location, item.role, item.period, ...(item.bullets || []).map(b => typeof b === 'object' ? b.text : b)].filter(Boolean)),
+    ...data.projects.flatMap(item => [item.title, item.kind, item.description, ...(item.tags || []), ...(item.bullets || []), item.status].filter(Boolean)),
+    ...(data.competencies.professional_certifications || []).flatMap(item => [item.issuer, item.name, item.code, item.date, item.description, item.valid_until]),
+    ...(data.competencies.events || []).flatMap(item => [item.name, item.organizer, item.date, item.description].filter(Boolean)),
+    ...(data.competencies.ctf_competitions || []).flatMap(item => [item.name, item.badge, item.date, item.score, item.description].filter(Boolean)),
+    ...data.competencies.ctf_writeups.items.flatMap(item => [item.name, item.cat, item.tech]),
+    ...data.stack.flatMap(group => [group.category, ...group.tags]),
+    data.competencies.ctf_writeups.title, data.competencies.ctf_writeups.sub, data.competencies.ctf_writeups.honesty_note,
+    data.competencies.cisco_courses.disclaimer, data.competencies.cisco_courses.badges_summary,
+    ...data.competencies.cisco_courses.items.flatMap(item => [item.title, item.date]),
+    data.competencies.platforms.portswigger.title, data.competencies.platforms.portswigger.stat,
+    data.competencies.platforms.portswigger.topics, data.competencies.platforms.portswigger.tools
+  ].filter(Boolean);
   const missing = requiredText.filter(value => !output.includes(esc(value)));
   const projectCards = (output.match(/<article class="card/g) || []).length;
   const ctfRows = (output.match(/<tr><td>/g) || []).length;
