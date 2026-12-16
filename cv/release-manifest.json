@@ -2,8 +2,8 @@
   "sources": {
     "i18n/config.json": "4305a8357dec27cf5d9651a9311deb5a0d2fb388514805656b03b2acf7adfcc0",
     "i18n/contact.json": "1b2f59d6fb9521b44aff1b3e40a28660448567d2d39648d457a25f9cb3c2894c",
-    "i18n/es.json": "17c308da8b30392436a3e7a2d85a8b70080c4996be22f5ee3f30381d73b7bcb1",
-    "i18n/en.json": "74f2da7b65495f099bc002d134b6c1629d89e63adc65a16623a979377c43b9f6",
+    "i18n/es.json": "953b6c92fc008f5550d759ef603ba26d38644987cb6a671fe9c5c0f8f8076b40",
+    "i18n/en.json": "2102333549cefb802dda347666c5d220d0517aeb5cd55e328d50e977af0dd0fd",
     "cv-template.html": "a3c2f065c0725dc3878ca0fee545b390961002c72aab7b4efc046239a440bc9f",
     "scripts/build-cv.mjs": "9144c427d4deb2a1a82c1ccd43c54a7b194f147548400eac063e13960842d886",
     "assets/img/og-profile.svg": "c1ee182d6c72acd1347e51fd79886e83a287c3c788fe72c1ac6d9248bed737a6"
