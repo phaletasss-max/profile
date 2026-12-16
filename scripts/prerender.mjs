@@ -22,8 +22,8 @@ function replaceElement(html, attr, value, inner) {
   tokenRe.lastIndex = contentStart;
   let depth = 1, token;
   while ((token = tokenRe.exec(html))) {
-    if (/^<\\//.test(token[0])) depth--;
-    else if (!/\\/>$/.test(token[0])) depth++;
+    if (/^<\//.test(token[0])) depth--;
+    else if (!/\/>$/.test(token[0])) depth++;
     if (depth === 0) return html.slice(0, contentStart) + inner + html.slice(token.index);
   }
   return html;
@@ -37,20 +37,20 @@ function render(data, lang) {
   const portfolio = ui.portfolio;
   const email = data.identity.email_user + '@' + data.identity.email_domain;
   html = html.replace(/<html([^>]*)lang="[^"]*"/i, '<html$1lang="' + lang + '"');
-  html = html.replace(/<title>[^<]*<\\/title>/i, '<title>' + esc(data.meta.title) + '</title>');
+  html = html.replace(/<title>[^<]*<\/title>/i, '<title>' + esc(data.meta.title) + '</title>');
   html = html.replace(/(<meta name="description" content=")[^"]*(")/i, '$1' + esc(data.meta.description) + '$2');
 
-  const i18nMatches = [...html.matchAll(/<([a-z][\\w:-]*)\\b([^>]*\\bdata-i18n="([^"]+)"[^>]*)>/gi)];
+  const i18nMatches = [...html.matchAll(/<([a-z][\w:-]*)\b([^>]*\bdata-i18n="([^"]+)"[^>]*)>/gi)];
   for (const match of i18nMatches) {
     const key = match[3];
     const val = valueAt(data, key);
     if (val == null) continue;
     let content = esc(val);
     if (key === 'identity.summary') {
-      content = content.replace(/\\b(build|construyo)\\b/i, '<strong>$1</strong>');
-      html = byAttr(html, 'data-i18n', key, content);
+      content = content.replace(/\b(build|construyo)\b/i, '<strong>$1</strong>');
+      html = html.replace(new RegExp('(<[^>]*\\\\bdata-i18n="' + key + '"[^>]*>)[\\\\s\\\\S]*?(</[^>]+>)', 'g'), '$1' + content + '$2');
     } else {
-      html = byAttr(html, 'data-i18n', key, content);
+      html = html.replace(new RegExp('(<[^>]*\\\\bdata-i18n="' + key + '"[^>]*>)[\\\\s\\\\S]*?(</[^>]+>)', 'g'), '$1' + content + '$2');
     }
   }
 
