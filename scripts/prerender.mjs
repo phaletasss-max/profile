@@ -88,7 +88,11 @@ function render(data, lang) {
   html = byId(html, 'email-mount', '<a href="mailto:' + esc(email) + '" id="email-link">' + esc(email) + '</a><button class="copy-btn mono" id="copy-email-btn" type="button">' + esc(ui.actions.copy_email) + '</button>');
   html = byId(html, 'ai-notice-container', data.ui.sections.ai_translation_notice ? '<div class="ai-notice">⚡ ' + esc(data.ui.sections.ai_translation_notice) + '</div>' : '');
   html = html.replace(/id="(nav-cv-link|hero-cv-link|contact-cv-link)"([^>]*?)href="[^"]*"/g, 'id="$1"$2href="cv/Manuel-Vilcazan-CV-' + lang + '.pdf"');
-  html = html.replace(/<a([^>]*data-contact-link="email"[^>]*)>/g, (tag, attrs) => tag.replace(/\s+hidden(?=[\s>])/, '').replace(/\s+href="[^"]*"/, '') .replace(/>$/, ' href="mailto:' + esc(email) + '">'));
+  html = html.replace(/<a([^>]*data-contact-link="([^"]+)"[^>]*)>/g, (tag, attrs, key) => {
+    const href = key === 'email' ? 'mailto:' + email : safeUrl(data.identity.links[key]);
+    if (!href) return tag;
+    return tag.replace(/\s+hidden(?=[\s>])/, '').replace(/\s+href="[^"]*"/, '').replace(/>$/, ' href="' + esc(href) + '">');
+  });
   const skills = [...new Set((data.stack || []).flatMap(group => group.tags || []))];
   const person = {'@context':'https://schema.org','@type':'Person',name:data.identity.name,jobTitle:data.identity.title,address:{'@type':'PostalAddress',addressLocality:'Arequipa',addressCountry:'PE'},url:origin + (lang === 'es' ? '/es/' : '/en/'),sameAs:[data.identity.links.github].filter(Boolean),subjectOf:origin + '/cv/Manuel-Vilcazan-CV-' + lang + '.pdf',knowsAbout:skills};
   const alternate = '<link rel="alternate" hreflang="es" href="' + origin + '/es/"><link rel="alternate" hreflang="en" href="' + origin + '/en/"><link rel="canonical" href="' + origin + (lang === 'es' ? '/es/' : '/en/') + '"><base href="/">';
@@ -98,7 +102,21 @@ function render(data, lang) {
 
 fs.mkdirSync(dist, { recursive: true });
 for (const lang of langs) {
-  const output = render(json(lang), lang);
+  const data = json(lang);
+  const output = render(data, lang);
+  const requiredText = [...data.projects.map(item => item.title), ...data.education.map(item => item.institution),
+    ...data.experience.map(item => item.company), ...data.competencies.ctf_writeups.items.map(item => item.name),
+    ...data.stack.flatMap(group => [group.category, ...group.tags])];
+  const missing = requiredText.filter(value => !output.includes(esc(value)));
+  const projectCards = (output.match(/<article class="card/g) || []).length;
+  const ctfRows = (output.match(/<tr><td>/g) || []).length;
+  if (missing.length || projectCards !== data.projects.length || ctfRows !== data.competencies.ctf_writeups.items.length) {
+    throw new Error('Static HTML validation failed for ' + lang + ': missing=' + missing.slice(0, 8).join(', ') +
+      ', projects=' + projectCards + '/' + data.projects.length + ', CTF rows=' + ctfRows + '/' + data.competencies.ctf_writeups.items.length);
+  }
+  for (const id of ['stats-container','pillars-container','education-container','experience-container','projects-grid','professional-certifications','portfolio-events','ctf-grid','platforms-box','cisco-box','ctf-table-body','stack-grid','email-mount']) {
+    if (!output.includes('id="' + id + '"')) throw new Error('Missing static section: ' + id);
+  }
   fs.mkdirSync(path.join(dist, lang), { recursive: true });
   fs.writeFileSync(path.join(dist, lang, 'index.html'), output);
   if (lang === 'es') fs.writeFileSync(path.join(dist, 'index.html'), output);
